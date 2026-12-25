@@ -57,12 +57,15 @@ p{margin:0;max-width:68ch}
 .hint{font-size:.94rem;color:var(--soft)}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,96px);align-items:start}
+#about{padding-top:0}
+/* campus photo, cropped (never stretched) and tinted with the current ink */
+.campus{position:relative;height:clamp(170px,19vw,400px);margin-inline:calc(-1*var(--side));background:url(lovett-hall.webp) 50% 42%/cover}
+.campus::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:.5}
+.about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:clamp(24px,3.5vw,72px);align-items:start}
+.me{position:relative;display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin-top:clamp(-150px,-8vw,-60px);border:6px solid #fff;border-radius:6px}
+.about .body,.about .facts{margin-top:clamp(24px,2.8vw,56px)}
 .about h2{margin-bottom:1.2rem}
 .about .body p+p{margin-top:1rem}
-/* columns match the two photos’ proportions, so they share one height */
-.photos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.476fr);gap:clamp(8px,1vw,18px);margin-bottom:1.2rem}
-.photos img{display:block;width:100%;height:auto;border-radius:4px}
 .facts{margin:0;border-top:1px solid var(--rule)}
 .facts div{display:grid;grid-template-columns:7em 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
 .facts dt{color:var(--soft)} .facts dd{margin:0}
@@ -185,11 +188,16 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor
 .article p+p{margin-top:1rem}
 .article img{max-width:100%}
 
+@media(max-width:1180px){
+  .about{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  .about .facts{grid-column:1/-1;margin-top:0}
+}
 @media(max-width:860px){
+  .about{grid-template-columns:minmax(0,1fr);gap:20px}.about .body{margin-top:0}
+  .me{width:11rem;margin-top:-5.5rem}
   .hero{min-height:0;padding-block:36px 28px}
   .plot svg{height:320px}
-  .hero .wrap,.about,.subjects,.card,.steps,.desk,.contact .wrap{grid-template-columns:minmax(0,1fr)}
-  .about{align-items:start}
+  .hero .wrap,.subjects,.card,.steps,.desk,.contact .wrap{grid-template-columns:minmax(0,1fr)}
   .desk{gap:48px}
   .tabs{display:none}.track{padding-inline:20px}.card{align-items:start}
   .stage{width:100%;max-width:370px;margin-inline:auto}#case{margin:0}
@@ -198,7 +206,6 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor
 }
 @media(max-width:480px){
   .top .wide{display:none}
-  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}.photos img{aspect-ratio:1;object-fit:cover}
   .top .wrap{gap:10px}.name{font-size:1.19rem}.top nav{gap:12px;font-size:.94rem}
   .facts div{grid-template-columns:6em 1fr}
   .sliders{grid-template-columns:1fr}
