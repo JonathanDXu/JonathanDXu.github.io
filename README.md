@@ -2,7 +2,8 @@
 
 Plain HTML, CSS and JavaScript with no build step. Open `index.html` to preview.
 
-- **LinkedIn, GitHub, photo:** `assets/config.js`
+- **LinkedIn, GitHub:** `assets/config.js`
+- **About photos:** `assets/jonathan-xu.jpg` (square) and `assets/lovett-hall.webp`
 - **Home page text and projects:** `index.html`; the interactive parts are in `assets/projects.js`
 - **Economic data:** refreshed on weekdays by `.github/workflows/update-data.yml`. Run `git pull` before editing, since it may have added a commit
 - **Longer project write-up:** copy `projects/_template.html`, then link to it from `index.html`

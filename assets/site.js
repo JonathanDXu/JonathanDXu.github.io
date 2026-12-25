@@ -31,15 +31,13 @@
   }
   setInk(store.get());
 
-  // Accounts and photo from config.js
+  // Accounts from config.js
   const local = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
   document.querySelectorAll("[data-link]").forEach(a => {
     const key = a.dataset.link, url = SITE[key];
     if (url) { a.href = url; a.hidden = false; }
     else if (local) { a.hidden = false; a.classList.add("todo"); a.textContent += " (add link)"; a.title = "Set this in assets/config.js"; }
   });
-  const photo = $("#photo");
-  if (photo && SITE.photo) { photo.src = SITE.photo; photo.hidden = false; }
 
   // Hero: a least-squares line that refits as points are added
   const svg = $("#fit");
