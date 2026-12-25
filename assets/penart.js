@@ -1,7 +1,7 @@
 // Line drawings for the pen case. Each pen points up: its tip is at 0,0 and it is 430 units long.
 // "var(--fill)" is the ink loaded in the pen.
 const PENART = (() => {
-  const LINE = "#1f262e", GLASS = "#8796a3", STEEL = "#dfe4e8";
+  const LINE = "#1f262e", GLASS = "#8796a3", STEEL = "#dfe4e8", TRIM = "#141619";
   const p = (d, fill, stroke = LINE, w = 1.5) => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
   const flat = (d, fill, o = 1) => `<path d="${d}" fill="${fill}" opacity="${o}"/>`;
   const NIB = "M0 0C2 11 13 25 13.5 43C13.8 54 12 62 10 71H-10C-12 62 -13.8 54 -13.5 43C-13 25 -2 11 0 0Z";
@@ -25,12 +25,12 @@ const PENART = (() => {
       + p("M-15 350H15L17 422Q17 430 10 430H-10Q-17 430 -17 422Z", "#5878ad") + flat("M7 351H14L16 422Q16 429 10 429H8Z", "#3a5685", .6) + p("M-6 351L-7 429M7 351L8 429", "none", "#3a5685", 1),
 
     jinhao: p("M0 0C1 7 5 14 5.5 30H-5.5C-5 14 -1 7 0 0Z", STEEL) + p("M0 3V18", "none", LINE, 1)
-      + p("M-7 28Q0 24 7 28C11 46 14 70 15 98H-15C-14 70 -11 46 -7 28Z", STEEL) + flat("M3 27L7 28C11 46 14 70 15 98H8C8 70 6 46 3 27Z", "#8f9aa4", .6)
-      + p("M-15 98H15L17 262H-17Z", "#303236") + flat("M9 99H14L16 261H10Z", "#17181a", .8) + flat("M-11.5 104H-9.5L-11 256H-13Z", "#fff", .2)
-      + p("M-4 46Q0 38 4 46L5.5 192Q0 201 -5.5 192Z", "#edf0f2") + flat("M1 45L3.5 47L5 191L1.5 195Z", "#9aa4ad", .6)
-      + p("M-17.5 262H17.5V278H-17.5Z", STEEL) + p("M-17.5 267H17.5M-17.5 273H17.5", "none", "#7d8892", 1)
-      + p("M-17 278H17L14.5 390H-14.5Z", "#303236") + flat("M10 279H16L13.5 389H9Z", "#17181a", .8) + flat("M-13 284H-11L-9.5 384H-11.5Z", "#fff", .2)
-      + p("M-14 390H14L11 402H-11Z", STEEL) + p("M-8 402H8V426Q8 430 4 430H-4Q-8 430 -8 426Z", STEEL) + flat("M3 403H7V429H3Z", "#8f9aa4", .6),
+      + p("M-7 28Q0 24 7 28C11 46 14 70 15 98H-15C-14 70 -11 46 -7 28Z", TRIM) + flat("M-5.5 32L-3.5 31C-7 50 -9.5 72 -10 95H-12.5C-12 72 -9 50 -5.5 32Z", "#fff", .38)
+      + p("M-15 98H15L17 262H-17Z", "#36393e") + flat("M9 99H14L16 261H10Z", "#17181a", .7) + flat("M-11.5 104H-9.5L-11 256H-13Z", "#fff", .16)
+      + p("M-4 46Q0 38 4 46L5.5 192Q0 201 -5.5 192Z", TRIM, "#7b828a", 1.1) + flat("M-2.4 47L-1 46L-1.6 190L-3.4 189Z", "#fff", .45)
+      + p("M-17.5 262H17.5V278H-17.5Z", TRIM) + p("M-17 267H17M-17 273H17", "none", "#7b828a", 1)
+      + p("M-17 278H17L14.5 390H-14.5Z", "#36393e") + flat("M10 279H16L13.5 389H9Z", "#17181a", .7) + flat("M-13 284H-11L-9.5 384H-11.5Z", "#fff", .16)
+      + p("M-14 390H14L11 402H-11Z", TRIM) + p("M-8 402H8V426Q8 430 4 430H-4Q-8 430 -8 426Z", TRIM) + flat("M-5.5 404H-3.5V427H-5.5Z", "#fff", .38),
 
     energel: p("M-1.6 0H1.6V9H-1.6Z", STEEL) + p("M-3.5 9H3.5L12 48H-12Z", STEEL) + flat("M1.5 9H3.5L12 48H6Z", "#8f9aa4", .6)
       + p("M-12 48H12Q16 90 15.5 152H-15.5Q-16 90 -12 48Z", "#34383d") + p("M-10 66H10M-11 78H11M-11.5 90H11.5M-11.5 102H11.5M-11.5 114H11.5M-11.5 126H11.5", "none", "#7b838b", 1.4)
