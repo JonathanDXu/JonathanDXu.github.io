@@ -72,22 +72,6 @@
   keep.observe(track);
   setPlay(); paint();
 
-  // ---- Economist database
-  const STAGES = [
-    ["Collect", [["Page text", "DOE, Jane&nbsp; A. | Assoc. Prof (Labor) | Ph.D ’09 State Univ"]]],
-    ["Split", [["Name", "DOE, Jane&nbsp; A."], ["Title", "Assoc. Prof"], ["Field", "(Labor)"], ["PhD", "’09"], ["School", "State Univ"]]],
-    ["Clean", [["Name", "Jane A. Doe"], ["Title", "Associate Professor"], ["Field", "Labor economics"], ["PhD", "2009"], ["School", "State University"]]],
-  ];
-  seg($("#recseg"), STAGES.map(s => s[0]), i => {
-    $("#record").innerHTML = `<dl class="rec">${STAGES[i][1].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
-  });
-  const scale = () => {
-    const n = +$("#scale").value, dots = (a, b) => { let d = ""; for (let i = a; i < b; i++) d += `M${i % 50 * 10 + 5} ${Math.floor(i / 50) * 10 + 5}h0`; return d; };
-    $("#people").innerHTML = `<path d="${dots(n, 1000)}" stroke="#d3d9df"/><path d="${dots(0, n)}" stroke="var(--ink)"/>`;
-    $("#scaleout").innerHTML = `<b>${n.toLocaleString("en-US")}</b> economists is about <b>${(n * 20).toLocaleString("en-US")}</b> data points, at an average of 20 each.`;
-  };
-  $("#scale").addEventListener("input", scale); scale();
-
   // ---- FedChallenge
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const when = (s, i) => { const m = i * s.step; return s.step === 3 ? `Q${m % 12 / 3 + 1} ${2016 + Math.floor(m / 12)}` : `${MON[m % 12]} ${2016 + Math.floor(m / 12)}`; };
@@ -134,15 +118,6 @@
   const size = new ResizeObserver(() => { line(mini, ECON[0], last(ECON[0]), true); drawEcon(); });
   size.observe(chart); size.observe(mini);
 
-  const ff = ECON.find(s => s.id === "FEDFUNDS"), infl = $("#infl"), gap = $("#gap");
-  infl.value = ECON[0].values[last(ECON[0])];
-  const taylor = () => {
-    const p = +infl.value, y = +gap.value, r = Math.max(0, 2 + p + .5 * (p - 2) + .5 * y);
-    $("#inflv").textContent = pct(p); $("#gapv").textContent = (y > 0 ? "+" : "") + pct(y);
-    $("#taylor").textContent = pct(r);
-    $("#taylorcmp").textContent = `suggested by the rule. The actual rate was ${pct(ff.values[last(ff)])} in ${when(ff, last(ff))}.`;
-  };
-  infl.addEventListener("input", taylor); gap.addEventListener("input", taylor); taylor();
 
   // ---- From Charge to Second Chance
   const LAW = [

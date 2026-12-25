@@ -12,7 +12,7 @@
 <meta property="og:description" content="Economics and statistics at Rice University. Projects, CV and contact.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -91,13 +91,6 @@
       <button type="button" id="gnext" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
   <div class="track" id="track" role="region" aria-label="Project gallery" tabindex="0">
-    <article class="card paper" data-detail="d-msu" data-tab="Economist database">
-      <div><h3>A database of economists</h3><p class="meta">Research assistant, Michigan State University</p>
-        <p>I built a Python web-scraping pipeline that turned scattered public information into a clean, searchable research database.</p>
-        <p class="nums"><b>1,000+</b> economists <b>20,000+</b> data points</p>
-        <button type="button" class="btn solid more">Explore the project</button></div>
-      <figure><div class="dots" role="img" aria-label="A grid of 1,000 dots"></div><figcaption>1,000 dots, one per economist</figcaption></figure>
-    </article>
     <article class="card paper" data-detail="d-fed" data-tab="FedChallenge">
       <div><h3>FedChallenge</h3><p class="meta">Team member, Rice Economic Forum</p>
         <p>What should U.S. monetary policy be, given current conditions? I mainly did the research on current economic conditions behind our team’s policy recommendation.</p>
@@ -114,25 +107,6 @@
     </article>
   </div>
 
-  <div class="detail paper" id="d-msu" hidden>
-    <dl class="steps">
-      <div><dt>The need</dt><dd>A research project needed consistent, structured information on a large group of economists.</dd></div>
-      <div><dt>What I did</dt><dd>I collected public information with a Python web-scraping pipeline, then cleaned and formatted it in Excel with the help of AI-assisted tools.</dd></div>
-      <div><dt>The result</dt><dd>A searchable research database covering more than 1,000 economists and 20,000 data points.</dd></div>
-    </dl>
-    <div class="play"><div>
-      <h4>Follow one record through the pipeline</h4>
-      <div class="seg" id="recseg" role="group" aria-label="Pipeline stage"></div>
-      <div id="record" aria-live="polite"></div>
-      <p class="note">A made-up record, to show the idea.</p>
-      </div><div>
-      <h4><label for="scale">Scale it up</label></h4>
-      <input type="range" id="scale" min="10" max="1000" step="10" value="400">
-      <svg id="people" viewBox="0 0 500 200" aria-hidden="true"></svg>
-      <p id="scaleout" aria-live="polite"></p>
-    </div></div>
-  </div>
-
   <div class="detail paper" id="d-fed" hidden>
     <dl class="steps">
       <div><dt>The question</dt><dd>What should U.S. monetary policy be, given current conditions?</dd></div>
@@ -145,14 +119,6 @@
       <p class="readout"><b id="econval"></b> <span id="econunit"></span></p>
       <svg class="line" id="econ" tabindex="0" role="img"></svg>
       <p class="note" id="econsrc"></p>
-      </div><div>
-      <h4>Set the rate yourself</h4>
-      <div class="sliders">
-        <label for="infl">Inflation <output id="inflv"></output></label><input type="range" id="infl" min="0" max="9" step="0.1">
-        <label for="gap">Output gap <output id="gapv"></output></label><input type="range" id="gap" min="-6" max="6" step="0.5" value="0">
-      </div>
-      <p class="readout"><b id="taylor"></b> <span id="taylorcmp"></span></p>
-      <p class="note">Uses the 1993 Taylor rule, a textbook formula. It isn’t our team’s recommendation. The output gap is how far the economy is above or below its potential.</p>
     </div></div>
   </div>
 
@@ -194,5 +160,5 @@
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">Jonathan Xu, Houston, Texas</div></footer>
-<script src="assets/config.js?v=2"></script><script src="assets/penart.js?v=2"></script><script src="assets/pencase.js?v=2"></script><script src="assets/econ.js"></script><script src="assets/projects.js?v=2"></script><script src="assets/site.js?v=2"></script>
+<script src="assets/config.js?v=2"></script><script src="assets/penart.js?v=2"></script><script src="assets/pencase.js?v=2"></script><script src="assets/econ.js"></script><script src="assets/projects.js?v=3"></script><script src="assets/site.js?v=2"></script>
 </body></html>
