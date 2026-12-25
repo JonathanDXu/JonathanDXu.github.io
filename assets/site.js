@@ -110,99 +110,63 @@
     ro.observe(svg);
   }
 
-  // Pen case: hand-drawn with Rough.js. Pens stand nib up, and the chosen one pops out.
+  // Pen case: click a pen and it slides out, then draws the box around its own blurb.
   const pc = $("#case");
   if (pc) {
-    const NS = "http://www.w3.org/2000/svg", rc = rough.svg(pc), LINE = "#171b20";
-    const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.append(n); return n; };
-    const NIB = "M0 0C3 14 15 32 14 50L10 68H-10L-14 50C-15 32 -3 14 0 0Z";
-    const SHAPES = {
-      kakuno(p, d) {
-        d(NIB, "#d5dade"); d("M0 4V26", null); 
-        d("M-5 38V41M5 38V41M-6 47C-3 53 3 53 6 47", null, { strokeWidth: 1.8 });
-        d("M-12 68H12L18 146H-18Z", "#8d98a3"); d("M-4 72L-6 142M5 72L7 142", null, { strokeWidth: .8 });
-        d("M-20 146H20L21 390H-21Z", p.body); d("M-8 150V386M9 150V386", null, { strokeWidth: .9 });
-      },
-      jinhao(p, d) {
-        d(NIB, "#d5dade"); d("M0 4V38M-3 42A3 3 0 1 0 3 42A3 3 0 1 0 -3 42", null);
-        d("M-11 68H11L16 142H-16Z", p.body); d("M-18 142H18V152H-18Z", "#d5dade");
-        d("M-20 152H20L18 390H-18Z", p.body);
-        d("M-11 164L-10 380", null, { stroke: "#8a8a90", strokeWidth: 1.4 });
-      },
-      energel(p, d) {
-        d("M-2 0H2V12H-2Z", "#d5dade"); d("M-4 12H4L13 52H-13Z", "#d5dade");
-        d("M-15 52H15L18 152H-18Z", "#3a3f45");
-        for (let y = 66; y < 146; y += 13) d(`M-13 ${y}H13`, null, { stroke: "#aeb6bf", strokeWidth: 1.2 });
-        d("M-18 152H18V390H-18Z", p.body); d("M-6 156H6V388H-6Z", "#2e2b30");
-      },
-      rotring(p, d) {
-        d("M0 -8V4", null, { strokeWidth: 2 }); d("M-2 4H2V24H-2Z", "#d5dade"); d("M-4 24H4L12 54H-12Z", p.body);
-        d("M-15 54H15V148H-15Z", p.body);
-        d("M-15 54H15V148H-15Z", LINE, { fillStyle: "cross-hatch", hachureGap: 6, fillWeight: .7 });
-        d("M-15 148H15V156H-15Z", "#c4262e"); d("M-19 156H19V390H-19Z", p.body); d("M-7 160V388M8 160V388", null, { strokeWidth: .9 });
-      },
-    };
-    const inkOf = p => INKS.find(i => i[0] === p.ink);
-    const pens = PENS.map((p, i) => {
-      const x = 280 + (i - (PENS.length - 1) / 2) * Math.min(112, 400 / PENS.length);
-      const slot = el("g", { transform: `translate(${x} 0)` }, pc), g = el("g", { class: "slot" }, slot);
-      let seed = i * 20 + 1;
-      // a flat color underneath keeps pens opaque; hatching and outline go on top
-      SHAPES[p.shape](p, (path, fill, o = {}) => {
-        if (fill && !o.fillStyle) el("path", { d: path, fill, opacity: 1 }, g);
-        g.append(rc.path(path, { stroke: LINE, strokeWidth: 1.5, roughness: 1.1, bowing: 1.2, seed: seed++,
-          ...(fill ? { fill: o.fillStyle ? fill : "rgba(255,255,255,.35)", fillStyle: "hachure", hachureGap: 9, fillWeight: 1.2 } : {}), ...o }));
-      });
-      el("rect", { x: -32, y: -14, width: 64, height: 404, fill: "transparent" }, g);
-      g.addEventListener("click", () => pick(i));
-      return { p, x, g };
-    });
-    // the pouch sits in front of the pens
-    const POUCH = "M44 338C180 330 390 332 516 338C526 420 528 540 512 632C400 646 160 646 48 632C32 540 34 420 44 338Z";
-    el("path", { d: POUCH, fill: "var(--ink)" }, pc);
-    pc.append(rc.path(POUCH, { stroke: LINE, strokeWidth: 2, roughness: 1.6, seed: 90, fill: "rgba(255,255,255,.16)", fillStyle: "hachure", hachureGap: 11, hachureAngle: 60, fillWeight: 1.3 }));
-    pc.append(rc.path("M52 368C190 361 380 362 508 368", { stroke: "#fff", strokeWidth: 1.6, roughness: .8, seed: 92, strokeLineDash: [9, 7] }));
-    pc.append(rc.path("M62 614C190 626 380 626 498 614", { stroke: "#fff", strokeWidth: 1.6, roughness: .8, seed: 93, strokeLineDash: [9, 7] }));
-    const TAG = "M196 456H364V528H196Z";
-    el("path", { d: TAG, fill: "#fff" }, pc);
-    pc.append(rc.path(TAG, { stroke: LINE, strokeWidth: 1.6, roughness: 1.6, seed: 94 }));
-    el("text", { x: 280, y: 502, "text-anchor": "middle", "font-size": 30, "font-style": "italic", "font-family": "Newsreader, Georgia, serif", fill: LINE }, pc).textContent = "Jonathan’s";
-    const stroke = el("path", { class: "inkline", fill: "none", "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1 }, pc);
+    const card = $("#blurb"), list = $("#penlist"), stage = $(".stage");
+    const xs = PENS.map((_, i) => 220 + (i - (PENS.length - 1) / 2) * Math.min(59, 236 / (PENS.length - 1)));
+    const inkOf = p => INKS.find(i => i[0] === p.ink), colorOf = p => p.ink ? inkOf(p)[2] : p.line;
+    pc.innerHTML = CASEART.back
+      + PENS.map((p, i) => `<g transform="translate(${xs[i]} 0)"><g class="slot">${PENART[p.shape]}<rect x="-28" y="-10" width="56" height="440" fill="transparent"/></g></g>`).join("")
+      + CASEART.front + `<path class="inkline" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>`;
+    const slots = [...pc.querySelectorAll(".slot")], stroke = $(".inkline", pc);
+    list.innerHTML = PENS.map(p => `<li><button type="button"><b>${p.name}</b><span>${p.kind}</span></button></li>`).join("");
+    const buttons = [...list.querySelectorAll("button")];
+    let open = 0;
 
-    const chips = $("#penlist"), blurb = $("#blurb");
-    chips.innerHTML = PENS.map(p => `<button type="button" class="btn">${p.name}</button>`).join("");
-    let open = -1;
-    const write = () => {
-      stroke.classList.remove("on"); stroke.style.visibility = "hidden";
-      const cur = pens[open];
-      if (!cur || !cur.p.ink) return;
-      const x = cur.x;
-      stroke.setAttribute("d", `M${x} 70C${x - 6} 22 ${x + 50} 2 ${x + 58} 36S${x + 14} 66 ${x + 30} 32C${x + 46} -2 ${x + 104} 8 ${x + 130} 42S540 88 604 50`);
-      stroke.setAttribute("stroke", inkOf(cur.p)[2]);
-      stroke.getBoundingClientRect(); // restart the animation
-      stroke.style.visibility = ""; stroke.classList.add("on");
+    const layout = () => {
+      const p = PENS[open];
+      card.hidden = !p; stroke.style.visibility = p ? "" : "hidden";
+      if (!p) return;
+      const s = pc.clientWidth / 380, x = xs[open], gap = 30, W = 330;
+      const beside = (xs.at(-1) - 30 + gap) * s + W <= stage.clientWidth;
+      stage.classList.toggle("beside", beside);
+      stroke.setAttribute("stroke", colorOf(p));
+      card.style.borderColor = beside ? "transparent" : colorOf(p);
+      if (beside) {
+        card.style.left = (x - 30 + gap) * s + "px"; card.style.top = 16 * s + "px"; card.style.width = W + "px";
+        // continue from the nib into a rounded box around the card
+        const l = x + gap, t = 16, r = l + W / s, b = t + card.offsetHeight / s, q = 12;
+        stroke.setAttribute("d", `M${x} 68C${x} 48 ${x - 26} 46 ${x - 26} 24C${x - 26} 4 ${x - 2} 4 ${x - 2} 22C${x - 2} 38 ${x - 20} 36 ${x - 14} 22C${x - 9} 10 ${x + 8} ${t} ${l + q} ${t}H${r - q}Q${r} ${t} ${r} ${t + q}V${b - q}Q${r} ${b} ${r - q} ${b}H${l + q}Q${l} ${b} ${l} ${b - q}V${t + q}Q${l} ${t} ${l + q} ${t}`);
+      } else {
+        // narrow screens: the card tucks into the front pocket and the nib leaves a flourish
+        card.style.left = (72 - 30) * s + "px"; card.style.top = 516 * s + "px"; card.style.width = 296 * s + "px";
+        const d = x > 220 ? -1 : 1, X = n => x + d * n;
+        stroke.setAttribute("d", `M${x} 68C${x} 34 ${X(36)} 14 ${X(42)} 38S${X(8)} 62 ${X(20)} 34S${X(70)} 12 ${X(98)} 34S${X(150)} 52 ${X(172)} 32`);
+      }
+    };
+    const fill = () => slots.forEach((g, i) => PENS[i].ink && g.style.setProperty("--fill", inkOf(PENS[i])[2]));
+    const redraw = () => { stroke.classList.remove("on"); layout(); stroke.getBoundingClientRect(); stroke.classList.add("on"); };
+    const label = () => {
+      const p = PENS[open];
+      if (!p || !p.ink) return;
+      $(".loaded b", card).textContent = p.ink;
+      card.querySelectorAll("[data-n]").forEach(b => b.setAttribute("aria-pressed", b.dataset.n === p.ink));
     };
     const show = () => {
-      pens.forEach((q, i) => q.g.classList.toggle("out", i === open));
-      [...chips.children].forEach((b, i) => { b.classList.toggle("solid", i === open); b.setAttribute("aria-pressed", i === open); });
       const p = PENS[open];
-      blurb.innerHTML = !p ? `<h3>All tucked in</h3><p>Pick a pen to pull it back out.</p>`
-        : `<h3>${p.name}</h3><p class="meta">${p.kind}</p><p>${p.blurb}</p>` + (p.ink ? `<p class="loaded">Writing in <b></b></p>
-          <div class="refill" role="group" aria-label="Refill this pen">${INKS.map(([n, m, c]) => `<button type="button" data-n="${n}" title="${m} ${n}" aria-label="${m} ${n}" style="--c:${c}"></button>`).join("")}</div><p class="hint">Pick a color to refill it.</p>` : "");
-      fill();
-    };
-    const fill = () => {
-      const p = PENS[open];
-      if (p && p.ink) {
-        const k = inkOf(p);
-        $(".loaded b", blurb).textContent = `${k[1]} ${k[0]}`;
-        blurb.querySelectorAll(".refill button").forEach(b => b.setAttribute("aria-pressed", b.dataset.n === p.ink));
-      }
-      write();
+      slots.forEach((g, i) => g.classList.toggle("out", i === open));
+      buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === open));
+      card.innerHTML = !p ? "" : `<h3>${p.name}</h3><p>${p.blurb}</p>` + (p.ink ? `<p class="loaded">Inked with <b></b></p>
+        <div class="refill" role="group" aria-label="Change this pen’s ink">${INKS.map(([n, m, c]) => `<button type="button" data-n="${n}" title="${m} ${n}" aria-label="${m} ${n}" style="--c:${c}"></button>`).join("")}</div>` : "");
+      label(); redraw();
     };
     const pick = i => { open = open === i ? -1 : i; show(); };
-    chips.addEventListener("click", e => { const i = [...chips.children].indexOf(e.target.closest("button")); if (i >= 0) pick(i); });
-    blurb.addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (b) { PENS[open].ink = b.dataset.n; fill(); } });
-    pick(0);
+    slots.forEach((g, i) => g.addEventListener("click", () => pick(i)));
+    buttons.forEach((b, i) => b.addEventListener("click", () => pick(i)));
+    card.addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (b) { PENS[open].ink = b.dataset.n; fill(); label(); redraw(); } });
+    fill(); show();
+    const co = new ResizeObserver(layout);
+    co.observe(stage); co.observe(card);
   }
 }

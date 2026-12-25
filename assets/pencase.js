@@ -13,15 +13,17 @@ const INKS = [
   ["Black Eel", "Noodler’s", "#1d1c1c", "bottle"],
 ];
 
-// "shape" picks the drawing: kakuno, jinhao, energel or rotring.
-// Fountain pens have an "ink", which must match a name above.
+// "shape" picks the drawing in penart.js: kakuno, twsbi, jinhao, energel or rotring.
+// Fountain pens have an "ink", which must match a name above. Others have a "line" color.
 const PENS = [
-  { shape: "kakuno", name: "Pilot Kakuno", kind: "Fountain pen", body: "#dfe5ea", ink: "Purple",
-    blurb: "A light plastic pen with a smiley face on its nib. The hexagonal body keeps it from rolling off the desk." },
-  { shape: "jinhao", name: "Jinhao 20", kind: "Fountain pen, matte black", body: "#2d2d30", ink: "Melancholic Blue",
-    blurb: "The quiet one: matte black all over, so the ink gets to be the interesting part." },
-  { shape: "energel", name: "Pentel EnerGel X", kind: "Retractable gel pen", body: "#aeb6bf",
+  { shape: "kakuno", name: "Pilot Kakuno", kind: "Fountain pen, clear", ink: "Purple",
+    blurb: "Fully see-through, with a smiley face on the nib. The hexagonal body won’t roll off the desk." },
+  { shape: "twsbi", name: "TWSBI Eco", kind: "Fountain pen, Slate Blue with Onyx", ink: "Blue Black",
+    blurb: "A piston filler with a clear barrel, so there’s always a view of how much ink is left." },
+  { shape: "jinhao", name: "Jinhao 20", kind: "Retractable fountain pen, matte black", ink: "Melancholic Blue",
+    blurb: "One click and the nib comes out, no cap needed. The clip sits at the writing end." },
+  { shape: "energel", name: "Pentel EnerGel X", kind: "Retractable gel pen", line: "#1d1c1c",
     blurb: "Quick-drying gel ink, a soft grip and a click. No filling, no flushing, no inky fingers." },
-  { shape: "rotring", name: "Rotring 600", kind: "Mechanical pencil", body: "#c3c8ce",
-    blurb: "A metal drafting pencil with a hexagonal barrel and a knurled grip. The only thing in the case that can take back a mistake." },
+  { shape: "rotring", name: "Rotring 600", kind: "Mechanical pencil, black", line: "#74797f",
+    blurb: "Metal, with a hexagonal barrel and a knurled grip. The only thing here that can take back a mistake." },
 ];
