@@ -42,15 +42,15 @@
 </div></section>
 
 <section class="band" id="about"><div class="wrap about">
-  <div><h2>About</h2><img id="photo" alt="Portrait of Jonathan Xu" hidden></div>
-  <div class="body">
+  <div class="body"><h2>About</h2>
     <p>I’m a first-year student at Rice, originally from Troy, Michigan. I plan to pursue a doctorate in economics and work as an economic researcher.</p>
     <p>So far I’ve built a research database of economists for a project at Michigan State University, and researched U.S. monetary policy with Rice’s FedChallenge team. I work mostly in Python.</p>
+    </div>
+  <div><img id="photo" alt="Portrait of Jonathan Xu" hidden>
     <dl class="facts">
       <div><dt>Studying</dt><dd>B.A. in Mathematical Economic Analysis and B.S. in Statistics, expected May 2030</dd></div>
       <div><dt>Languages</dt><dd>English (native), Mandarin (conversational)</dd></div>
-    </dl>
-  </div>
+    </dl></div>
 </div></section>
 
 <section class="band courses" id="coursework"><div class="wrap">
@@ -65,7 +65,6 @@
     <div><h3>Statistics and mathematics</h3><ul>
       <li><b>Probability and Statistics</b><span>STAT 310, Fall 2026</span></li>
       <li><b>Multivariable Calculus</b><span>MATH 212, Fall 2026</span></li>
-      <li class="next"><b>Linear Algebra</b><span>Dual enrollment, incomplete</span></li>
       <li class="next"><b>Elements of Analysis</b><span>MATH 302, planned for Spring 2027</span></li>
     </ul></div>
     <div><h3>Computing and humanities</h3><ul>
@@ -119,16 +118,17 @@
   </article>
 </div></section>
 
-<section class="band pens" id="pens"><div class="wrap">
-  <div class="casebox">
-    <div class="words"><h2>What’s in my pen case</h2>
-    <p>I’m a fountain pen and stationery enthusiast, which explains the dot grid. Click a pen to pull it out.</p></div>
-    <div class="stage"><svg id="case" viewBox="30 0 380 860" aria-hidden="true"></svg><div id="blurb" aria-live="polite"></div></div>
-    <ul class="penlist" id="penlist" aria-label="Pens in the case"></ul>
+<section class="band pens" id="pens"><div class="wrap desk">
+  <div>
+    <h2>What’s in my pen case</h2>
+    <p class="sub">I’m a fountain pen and stationery enthusiast, which explains the dot grid. Click a pen to pull it out.</p>
+    <div class="stage"><svg id="case" viewBox="30 0 380 860" role="group" aria-label="Pens in the case"></svg><div id="blurb" aria-live="polite"></div></div>
   </div>
-  <div class="intro shelf"><h2>The ink shelf</h2>
-  <p>These are the inks I own. Pick one and the whole site will be written in it.</p></div>
-  <div class="inks" id="inks"></div>
+  <div>
+    <h2>The ink shelf</h2>
+    <p class="sub">These are the inks I own. Pick one and the whole site will be written in it.</p>
+    <div class="inks" id="inks"></div>
+  </div>
 </div></section>
 
 <section class="band inked contact" id="contact"><div class="wrap">

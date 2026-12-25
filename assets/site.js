@@ -113,22 +113,20 @@
   // Pen case: click a pen and it slides out, then draws the box around its own blurb.
   const pc = $("#case");
   if (pc) {
-    const card = $("#blurb"), list = $("#penlist"), stage = $(".stage");
+    const card = $("#blurb"), stage = $(".stage");
     const xs = PENS.map((_, i) => 220 + (i - (PENS.length - 1) / 2) * Math.min(59, 236 / (PENS.length - 1)));
     const inkOf = p => INKS.find(i => i[0] === p.ink), colorOf = p => p.ink ? inkOf(p)[2] : p.line;
     pc.innerHTML = CASEART.back
-      + PENS.map((p, i) => `<g transform="translate(${xs[i]} 0)"><g class="slot">${PENART[p.shape]}<rect x="-28" y="-10" width="56" height="440" fill="transparent"/></g></g>`).join("")
+      + PENS.map((p, i) => `<g transform="translate(${xs[i]} 0)"><g class="slot" role="button" tabindex="0" aria-label="${p.name}, ${p.kind}">${PENART[p.shape]}<rect class="hit" x="-28" y="-10" width="56" height="440" fill="transparent"/></g></g>`).join("")
       + CASEART.front + `<path class="inkline" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>`;
     const slots = [...pc.querySelectorAll(".slot")], stroke = $(".inkline", pc);
-    list.innerHTML = PENS.map(p => `<li><button type="button"><b>${p.name}</b><span>${p.kind}</span></button></li>`).join("");
-    const buttons = [...list.querySelectorAll("button")];
     let open = 0;
 
     const layout = () => {
       const p = PENS[open];
       card.hidden = !p; stroke.style.visibility = p ? "" : "hidden";
       if (!p) return;
-      const s = pc.clientWidth / 380, x = xs[open], gap = 30, W = 330;
+      const s = pc.clientWidth / 380, x = xs[open], gap = 30, W = 310 * parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
       const beside = (xs.at(-1) - 30 + gap) * s + W <= stage.clientWidth;
       stage.classList.toggle("beside", beside);
       stroke.setAttribute("stroke", colorOf(p));
@@ -156,14 +154,14 @@
     const show = () => {
       const p = PENS[open];
       slots.forEach((g, i) => g.classList.toggle("out", i === open));
-      buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === open));
+      slots.forEach((g, i) => g.setAttribute("aria-pressed", i === open));
       card.innerHTML = !p ? "" : `<h3>${p.name}</h3><p>${p.blurb}</p>` + (p.ink ? `<p class="loaded">Inked with <b></b></p>
         <div class="refill" role="group" aria-label="Change this pen’s ink">${INKS.map(([n, m, c]) => `<button type="button" data-n="${n}" title="${m} ${n}" aria-label="${m} ${n}" style="--c:${c}"></button>`).join("")}</div>` : "");
       label(); redraw();
     };
     const pick = i => { open = open === i ? -1 : i; show(); };
     slots.forEach((g, i) => g.addEventListener("click", () => pick(i)));
-    buttons.forEach((b, i) => b.addEventListener("click", () => pick(i)));
+    slots.forEach((g, i) => g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } }));
     card.addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (b) { PENS[open].ink = b.dataset.n; fill(); label(); redraw(); } });
     fill(); show();
     const co = new ResizeObserver(layout);

@@ -11,21 +11,27 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
 <style>
-.cv{max-width:860px;margin-inline:auto}
 .cvhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
-.cvhead h1{font-size:clamp(40px,5vw,60px)}
+.cvhead h1{font-size:clamp(2.5rem,5vw,6rem)}
 .cvhead p{margin-top:8px}
-.cv h2{font-size:26px;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin:40px 0 0}
+.cv h2{font-size:1.7rem;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin:2.2rem 0 0}
 .cv section>div{margin-top:18px;break-inside:avoid}
-.cv h3{font:600 17px/1.4 var(--sans);letter-spacing:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}
+.cv h3{font:600 1.0625rem/1.4 var(--sans);letter-spacing:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}
 .cv h3 span{font-weight:400;color:var(--soft)}
 .cv section p{max-width:none}
 .cv ul{margin:4px 0 0;padding-left:1.2em}.cv li{margin-top:3px}
+@media screen and (min-width:861px){
+  .cv{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:0 clamp(32px,5vw,96px);align-items:start}
+  .cvhead{grid-column:1/-1}
+  .edu{grid-area:2/1}.res{grid-area:2/2}.skl{grid-area:3/1}
+  .act{grid-area:3/2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:6px clamp(28px,3vw,56px)}
+  .act h2{grid-column:1/-1}
+}
 @page{size:letter;margin:.55in .7in}
 @media print{
   :root{--ink:#24477b!important}
   .top,.foot,.links,.skip{display:none!important}
-  body{font-size:10pt;line-height:1.38}.band{padding:0}.cv{max-width:none}
+  body{background:none;font-size:10pt;line-height:1.38}.band{padding:0}
   .cvhead h1{font-size:25pt}.cvhead p{margin-top:3pt}
   .cv h2{font-size:13pt;margin-top:11pt;padding-bottom:2pt}.cv h3{font-size:10pt}
   .cv section>div{margin-top:6pt}.cv ul{margin-top:1pt}.cv li{margin-top:1pt}
@@ -43,19 +49,17 @@
   <div class="cvhead"><div><h1>Jonathan Xu</h1><p>Houston, TX, <a href="mailto:jdx1@rice.edu">jdx1@rice.edu</a></p></div>
   <div class="links"><a class="btn solid" href="assets/Jonathan_Xu_CV.pdf" download>Download PDF</a></div></div>
 
-  <section><h2>Education</h2>
+  <section class="edu"><h2>Education</h2>
     <div><h3>Rice University <span>Houston, TX, expected May 2030</span></h3>
     <p>B.A. in Mathematical Economic Analysis, B.S. in Statistics</p>
-    <p>Coursework: Probability and Statistics, Multivariable Calculus, Linear Algebra (dual enrollment, incomplete), Principles of Economics</p>
-    <p>Planned for Spring 2027: Applied Econometrics, Microeconomics, Elements of Analysis, Computational Thinking</p>
     <p>Honors: National Merit Finalist</p></div>
   </section>
-  <section><h2>Research experience</h2>
+  <section class="res"><h2>Research experience</h2>
     <div><h3>Economic Research Assistant, Michigan State University <span>Remote</span></h3><ul>
       <li>Built a Python web-scraping pipeline to collect and organize public information on 1,000+ economists into a research database</li>
       <li>Cleaned, processed and formatted 20,000+ data points in Excel so the database was consistent and easy to search</li></ul></div>
   </section>
-  <section><h2>Leadership and activities</h2>
+  <section class="act"><h2>Leadership and activities</h2>
     <div><h3>Research Committee Analyst, From Charge to Second Chance <span>Houston, TX</span></h3><ul>
       <li>Locate and verify credible public sources on the criminal legal process, from arrest and bond to expunction</li>
       <li>Draft plain-language explanations and workshop slides for legal review by partner attorneys</li>
@@ -78,7 +82,7 @@
       <li>Served as editor-in-chief of the student newsletter</li>
       <li>Planned and led a retreat for 50+ attendees and a conference for 17; organized fundraising that raised over $10,000</li></ul></div>
   </section>
-  <section><h2>Skills</h2><div>
+  <section class="skl"><h2>Skills</h2><div>
     <p><strong>Technical:</strong> Python (NumPy, Pandas, Matplotlib), Microsoft Excel, PowerPoint and Word</p>
     <p><strong>Languages:</strong> English (native), Mandarin (conversational)</p></div>
   </section>

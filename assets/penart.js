@@ -44,7 +44,7 @@ const PENART = (() => {
   };
 })();
 
-// One half of a navy Lihit Lab compact case: zipper, gray binding, felt panel and two fabric pockets.
+// One half of a navy compact zip case: zipper, gray binding, felt panel and two fabric pockets.
 const CASEART = {
   back: `<defs>
       <pattern id="knurl" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L5 5M5 0L0 5" stroke="#83898f" stroke-width=".8"/></pattern>
@@ -65,5 +65,5 @@ const CASEART = {
       <path d="M60 640Q220 654 380 640" fill="none" stroke="#3f5a85" stroke-width="2"/>
       <path d="M60 650Q220 664 380 650M60 662Q220 676 380 662" fill="none" stroke="#5f7aa5" stroke-width="1.300" stroke-dasharray="6 4"/>
     </g>
-    <g transform="translate(92 750)"><rect width="92" height="56" rx="1.500" fill="#fbfbf9"/><text x="46" y="26" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="12.500" font-weight="700" fill="#1f262e">LIHIT LAB.</text><path d="M12 35H80" stroke="#1f262e" stroke-width=".8"/><text x="46" y="47" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="8.500" fill="#1f262e">SMART FIT</text></g>`,
+    <g transform="translate(92 750)"><rect width="92" height="56" rx="1.500" fill="#fbfbf9"/><text x="46" y="20" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="8.5" fill="#1f262e">If found, return to</text><path d="M12 27H80" stroke="#1f262e" stroke-width=".8"/><text x="46" y="45" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="13.5" font-weight="500" fill="#1f262e">Jonathan Xu</text></g>`,
 };
