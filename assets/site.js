@@ -126,8 +126,9 @@
       const p = PENS[open];
       card.hidden = !p; stroke.style.visibility = p ? "" : "hidden";
       if (!p) return;
-      const s = pc.clientWidth / 380, x = xs[open], gap = 30, W = 310 * parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
-      const beside = (xs.at(-1) - 30 + gap) * s + W <= stage.clientWidth;
+      const s = pc.clientWidth / 380, x = xs[open], gap = 30, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      // room to the right of the last pen, so the box keeps one width for every pen
+      const room = stage.clientWidth - (xs.at(-1) - 30 + gap) * s, W = Math.min(19.4 * rem, room), beside = W >= 15.5 * rem;
       stage.classList.toggle("beside", beside);
       stroke.setAttribute("stroke", colorOf(p));
       card.style.borderColor = beside ? "transparent" : colorOf(p);
