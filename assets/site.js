@@ -131,6 +131,8 @@
       const room = stage.clientWidth - (xs.at(-1) - 30 + gap) * s, W = Math.min(19.4 * rem, room), beside = W >= 15.5 * rem;
       stage.classList.toggle("beside", beside);
       stroke.setAttribute("stroke", colorOf(p));
+      // same thickness as the 3-unit line from the nib; the card stays inside it so none of the line is hidden
+      card.style.borderWidth = 3 * s + "px"; card.style.borderRadius = 12 * s + "px";
       card.style.borderColor = beside ? "transparent" : colorOf(p);
       if (beside) {
         card.style.left = (x - 30 + gap) * s + "px"; card.style.top = 16 * s + "px"; card.style.width = W + "px";
