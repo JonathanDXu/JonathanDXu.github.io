@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<title>Jonathan Xu | Economics and Statistics, Rice University</title>
+<meta name="description" content="Jonathan Xu studies Mathematical Economic Analysis and Statistics at Rice University. Projects, CV and contact.">
+<meta property="og:title" content="Jonathan Xu">
+<meta property="og:description" content="Economics and statistics at Rice University. Projects, CV and contact.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="#main">Jonathan Xu</a>
+  <nav aria-label="Main"><a href="#coursework">Courses</a><a href="#projects">Projects</a><a href="cv.html">CV</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Jonathan Xu</h1>
+    <p class="lead">I study Mathematical Economic Analysis and Statistics at Rice University, and I like using data to work through economic and policy questions.</p>
+    <p class="lead">I’m looking for research assistant work in economics.</p>
+    <div class="links">
+      <a class="btn solid" href="cv.html">View CV</a>
+      <a class="btn" data-link="github" hidden>GitHub</a>
+      <a class="btn" data-link="linkedin" hidden>LinkedIn</a>
+    </div>
+  </div>
+  <div class="plot">
+
+    <svg id="fit" role="img" aria-label="Scatter plot of simulated data with a least-squares line drawn by a fountain pen"></svg>
+    <div class="read"><output id="stats"></output><span>Simulated data <button type="button" id="add">Add a point</button><button type="button" id="reset">Reset</button></span></div>
+    <p class="hint">Click the paper to add a point. The pen refits the line.</p>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <div><h2>About</h2><img id="photo" alt="Portrait of Jonathan Xu" hidden></div>
+  <div class="body">
+    <p>I’m a first-year student at Rice, originally from Troy, Michigan. I plan to pursue a doctorate in economics and work as an economic researcher.</p>
+    <p>So far I’ve built a research database of economists for a project at Michigan State University, and researched U.S. monetary policy with Rice’s FedChallenge team. I work mostly in Python.</p>
+    <dl class="facts">
+      <div><dt>Studying</dt><dd>B.A. in Mathematical Economic Analysis and B.S. in Statistics, expected May 2030</dd></div>
+      <div><dt>Languages</dt><dd>English (native), Mandarin (conversational)</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="band courses" id="coursework"><div class="wrap">
+  <h2>Coursework</h2>
+  <!-- When a planned course is finished, remove class="next" and update its term. -->
+  <div class="subjects">
+    <div><h3>Economics</h3><ul>
+      <li><b>Principles of Economics</b><span>ECON 100, Fall 2026</span></li>
+      <li class="next"><b>Microeconomics</b><span>ECON 200, planned for Spring 2027</span></li>
+      <li class="next"><b>Applied Econometrics</b><span>ECON 209, planned for Spring 2027</span></li>
+    </ul></div>
+    <div><h3>Statistics and mathematics</h3><ul>
+      <li><b>Probability and Statistics</b><span>STAT 310, Fall 2026</span></li>
+      <li><b>Multivariable Calculus</b><span>MATH 212, Fall 2026</span></li>
+      <li><b>Linear Algebra</b><span>Dual enrollment, before Rice</span></li>
+      <li class="next"><b>Elements of Analysis</b><span>MATH 302, planned for Spring 2027</span></li>
+    </ul></div>
+    <div><h3>Computing and humanities</h3><ul>
+      <li class="next"><b>Computational Thinking</b><span>COMP 140, planned for Spring 2027</span></li>
+      <li><b>Life Writing</b><span>FWIS 119, Fall 2026</span></li>
+      <li><b>First Year Spanish I</b><span>SPAN 141, Fall 2026</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- PROJECTS. To add one, copy an <article> in the "pair" section below.
+     For a longer write-up, copy projects/_template.html and link to it. -->
+<section class="band inked" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <article class="feature">
+    <div>
+      <h3>A database of economists</h3>
+      <p class="meta">Research assistant, Michigan State University</p>
+      <dl class="steps">
+        <dt>The need</dt><dd>A research project needed consistent, structured information on a large group of economists.</dd>
+        <dt>What I did</dt><dd>I built a Python web-scraping pipeline to collect the public information, then cleaned and formatted it in Excel with the help of AI-assisted tools.</dd>
+        <dt>The result</dt><dd>A searchable research database covering more than 1,000 economists and 20,000 data points.</dd>
+      </dl>
+    </div>
+    <figure>
+      <div class="big">1,000+</div><p>economists in the database</p>
+      <div class="dots" role="img" aria-label="A grid of 1,000 dots"></div>
+      <figcaption>Each of these 1,000 dots stands for one economist.</figcaption>
+    </figure>
+  </article>
+</div></section>
+
+<section class="band"><div class="wrap pair">
+  <article>
+    <h3>FedChallenge</h3>
+    <p class="meta">Team member, Rice Economic Forum</p>
+    <dl class="steps">
+      <dt>The question</dt><dd>What should U.S. monetary policy be, given current conditions?</dd>
+      <dt>What I did</dt><dd>I researched inflation, the labor market and GDP using Federal Reserve and BLS data, and worked with teammates on the presentation and live Q&amp;A preparation.</dd>
+      <dt>The result</dt><dd>A competition presentation with a monetary policy recommendation.</dd>
+    </dl>
+  </article>
+  <article>
+    <h3>From Charge to Second Chance</h3>
+    <p class="meta">Research committee member, ongoing</p>
+    <dl class="steps">
+      <dt>The need</dt><dd>Houston residents need clear, reliable information about the criminal legal process, from arrest and bond to expunction.</dd>
+      <dt>What I do</dt><dd>I find and verify public sources, and draft plain-language explanations and workshop slides for partner attorneys to review.</dd>
+      <dt>What it supports</dt><dd>A Rice student-led legal literacy initiative, including a directory of legal, employment and reentry resources.</dd>
+    </dl>
+  </article>
+</div></section>
+
+<section class="band pens" id="pens"><div class="wrap">
+  <div class="intro"><h2>What’s in my pen case</h2>
+  <p>I’m a fountain pen and stationery enthusiast, which explains the dot grid. Click a pen to pull it out.</p></div>
+  <div class="casebox">
+    <svg id="case" viewBox="0 0 560 660" aria-hidden="true"></svg>
+    <div class="side"><div id="blurb" aria-live="polite"></div><div class="links" id="penlist" role="group" aria-label="Pens in the case"></div></div>
+  </div>
+  <div class="intro shelf"><h2>The ink shelf</h2>
+  <p>These are the inks I own. Pick one and the whole site will be written in it.</p></div>
+  <div class="inks" id="inks"></div>
+</div></section>
+
+<section class="band inked contact" id="contact"><div class="wrap">
+  <div><h2>Get in touch</h2><a class="mail" href="mailto:jdx1@rice.edu">jdx1@rice.edu</a></div>
+  <div class="links">
+    <a class="btn" data-link="linkedin" hidden>LinkedIn</a>
+    <a class="btn" data-link="github" hidden>GitHub</a>
+    <a class="btn" href="assets/Jonathan_Xu_CV.pdf">CV (PDF)</a>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">Jonathan Xu, Houston, Texas</div></footer>
+<script src="assets/config.js"></script><script src="assets/vendor/rough-4.6.6.js"></script><script src="assets/pencase.js"></script><script src="assets/site.js"></script>
+</body></html>
