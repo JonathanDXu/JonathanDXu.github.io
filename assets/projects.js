@@ -97,11 +97,11 @@
     if (!W) return null;
     const ok = s.values.filter(v => v !== null), hi = Math.max(...ok), lo = Math.min(0, ...ok);
     const st = [1, 2, 5, 10, 20].find(k => (hi - lo) / k <= 5), y0 = Math.floor(lo / st) * st, y1 = Math.ceil(hi / st) * st;
-    const L = 38, R = W - (mini ? 14 : 12), T = 12, B = H - 26, months = 131;
+    const L = 38, R = W - (mini ? 14 : 12), T = 12, B = H - 26, months = Math.max(...ECON.map(q => (q.values.length - 1) * q.step)), end = 2016 + Math.floor(months / 12);
     const X = i => L + i * s.step / months * (R - L), Y = v => B - (v - y0) / (y1 - y0) * (B - T);
     let g = "", d = "", pen = false;
     for (let v = y0; v <= y1; v += st) g += `<path d="M${L} ${Y(v)}H${R}" stroke="${v === 0 ? "#8b949d" : "#dfe4e8"}"/><text x="${L - 8}" y="${Y(v) + 4.5}" text-anchor="end">${String(v).replace("-", "−")}</text>`;
-    for (let y = 2016; y <= 2026; y += W < 420 ? 4 : 2) g += `<text x="${L + (y - 2016) * 12 / months * (R - L)}" y="${H - 5}" text-anchor="${y === 2016 ? "start" : "middle"}">${y}</text>`;
+    for (let y = 2016; y <= end; y += Math.ceil((end - 2015) / (W < 420 ? 4 : 7))) g += `<text x="${L + (y - 2016) * 12 / months * (R - L)}" y="${H - 5}" text-anchor="${y === 2016 ? "start" : "middle"}">${y}</text>`;
     s.values.forEach((v, i) => { if (v === null) { pen = false; return; } d += `${pen ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`; pen = true; });
     svg.innerHTML = `${g}<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`
       + (mini ? "" : `<path d="M${X(at)} ${T}V${B}" stroke="#535c66" stroke-dasharray="3 3"/>`)
@@ -120,7 +120,7 @@
   const move = i => { i = Math.max(0, Math.min(cur.values.length - 1, i)); if (cur.values[i] !== null) { at = i; drawEcon(); } };
   seg($("#econseg"), ECON.map(s => s.name), i => {
     cur = ECON[i]; at = last(cur); drawEcon();
-    $("#econsrc").innerHTML = `Move across the chart to read any date. Data from ${cur.source} via <a href="https://fred.stlouisfed.org/series/${cur.id}">FRED</a>, retrieved December 25, 2026. Charted for this site.${cur.id === "CPIAUCSL" || cur.id === "UNRATE" ? " Gaps are months affected by the missing October 2025 figure." : ""}`;
+    $("#econsrc").innerHTML = `Move across the chart to read any date. Data from ${cur.source} via <a href="https://fred.stlouisfed.org/series/${cur.id}">FRED</a>, updated ${new Date(ECON_UPDATED + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}. Charted for this site.${cur.values.includes(null) ? " Gaps are months with a missing figure." : ""}`;
   });
   const point = e => { if (box) move(Math.round((e.clientX - chart.getBoundingClientRect().left - box.L) / (box.R - box.L) * box.months / cur.step)); };
   chart.addEventListener("pointermove", point); chart.addEventListener("pointerdown", point);

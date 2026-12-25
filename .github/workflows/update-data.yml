@@ -1,0 +1,36 @@
+name: Update economic data
+
+on:
+  schedule:
+    - cron: "17 15 * * 1-5"   # weekdays, 15:17 UTC, after the morning data releases
+  workflow_dispatch:          # adds a "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths: [scripts/update_econ.py, .github/workflows/update-data.yml]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: update-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_econ.py
+      - name: Publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- assets/econ.js; then echo "Nothing to publish."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/econ.js
+          git commit -m "Update economic data"
+          git pull --rebase origin main
+          git push
+          # commits made by a workflow may not rebuild the site on their own, so ask for it
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
