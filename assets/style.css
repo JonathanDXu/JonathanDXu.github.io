@@ -9,7 +9,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 /* type and spacing in rem grow with the window, so the page fills large screens */
-html{font-size:clamp(16px,.5vw + 9.6px,23px);scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+html{font-size:clamp(16px,.5vw + 9.6px,23px);scroll-padding-top:64px;-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--text);font:1.0625rem/1.6 var(--sans);overflow-x:clip;
   background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/22px 22px var(--paper)}
 a{color:var(--ink);text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -144,4 +144,4 @@ figcaption{font-size:.94rem;margin-top:12px;opacity:.9}
   .top .wrap{gap:10px}.name{font-size:1.19rem}.top nav{gap:12px;font-size:.94rem}
   .facts div{grid-template-columns:6em 1fr}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.inkline.on{animation:none;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.inkline.on{animation:none;stroke-dashoffset:0}}
