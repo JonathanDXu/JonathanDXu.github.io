@@ -18,12 +18,12 @@
   const inks = $("#inks");
   if (inks) {
     // Each swatch is a cotton-swab stroke: one wide pass, a darker second pass, and a pooled edge.
-    inks.innerHTML = INKS.map(([n, maker, c, kind]) => `<button type="button" data-ink="${n}">
+    inks.innerHTML = INKS.map(([n, maker, c]) => `<button type="button" data-ink="${n}">
       <svg viewBox="0 0 180 120" aria-hidden="true" fill="${c}">
         <path opacity=".72" d="M8 20C40 10 120 15 172 11c5 14 1 30 4 47 1 17-3 32-1 47-46 6-110 0-163 5C5 92 10 74 7 58 9 44 4 32 8 20Z"/>
         <path opacity=".6" d="M9 62c44-6 110 2 166-5 2 17-2 33 0 48-46 6-110 0-163 5C6 94 10 78 9 62Z"/>
         <path opacity=".5" d="M160 12l12-1c5 14 1 30 4 47 1 17-3 32-1 47l-13 1c5-30-4-62-2-94Z"/>
-      </svg><b>${n}</b><span>${maker}, ${kind}</span></button>`).join("");
+      </svg><b>${n}</b><span>${maker}</span></button>`).join("");
     inks.addEventListener("click", e => {
       const b = e.target.closest("button");
       if (b) { setInk(b.dataset.ink); store.set(b.dataset.ink); }
@@ -120,28 +120,38 @@
       + PENS.map((p, i) => `<g transform="translate(${xs[i]} 0)"><g class="slot" role="button" tabindex="0" aria-label="${p.name}, ${p.kind}">${PENART[p.shape]}<rect class="hit" x="-28" y="-10" width="56" height="440" fill="transparent"/></g></g>`).join("")
       + CASEART.front + `<path class="inkline" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>`;
     const slots = [...pc.querySelectorAll(".slot")], stroke = $(".inkline", pc);
-    let open = 0;
+    let open = -1;
 
     const layout = () => {
       const p = PENS[open];
       card.hidden = !p; stroke.style.visibility = p ? "" : "hidden";
-      if (!p) return;
       const s = pc.clientWidth / 380, x = xs[open], gap = 30, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
       // room to the right of the last pen, so the box keeps one width for every pen
       const room = stage.clientWidth - (xs.at(-1) - 30 + gap) * s, W = Math.min(19.4 * rem, room), beside = W >= 15.5 * rem;
       stage.classList.toggle("beside", beside);
+      // closed: the case grows and sits in the middle. open: it slides over so the pen and its box fit together.
+      const SW = stage.clientWidth, H = 860 * s;
+      let k = 1, tx = beside ? Math.max(0, (SW - xs.at(-1) * s - W) / 2) : (SW - 380 * s) / 2, ty = 0, h = H;
+      if (!p) {
+        k = Math.min(SW / (372 * s), beside ? H / (572 * s) : 1.6);
+        h = beside ? H : 572 * s * k;
+        tx = SW / 2 - 190 * s * k; ty = h / 2 - 570 * s * k;
+      }
+      pc.style.transform = `translate(${tx}px,${ty}px) scale(${k})`;
+      stage.style.height = h + "px";
+      if (!p) return;
       stroke.setAttribute("stroke", colorOf(p));
       // same thickness as the 3-unit line from the nib; the card stays inside it so none of the line is hidden
       card.style.borderWidth = 3 * s + "px"; card.style.borderRadius = 12 * s + "px";
       card.style.borderColor = beside ? "transparent" : colorOf(p);
       if (beside) {
-        card.style.left = (x - 30 + gap) * s + "px"; card.style.top = 16 * s + "px"; card.style.width = W + "px";
+        card.style.left = tx + (x - 30 + gap) * s + "px"; card.style.top = 16 * s + "px"; card.style.width = W + "px";
         // continue from the nib into a rounded box around the card
         const l = x + gap, t = 16, r = l + W / s, b = t + card.offsetHeight / s, q = 12;
         stroke.setAttribute("d", `M${x} 68C${x} 48 ${x - 26} 46 ${x - 26} 24C${x - 26} 4 ${x - 2} 4 ${x - 2} 22C${x - 2} 38 ${x - 20} 36 ${x - 14} 22C${x - 9} 10 ${x + 8} ${t} ${l + q} ${t}H${r - q}Q${r} ${t} ${r} ${t + q}V${b - q}Q${r} ${b} ${r - q} ${b}H${l + q}Q${l} ${b} ${l} ${b - q}V${t + q}Q${l} ${t} ${l + q} ${t}`);
       } else {
         // narrow screens: the card tucks into the front pocket and the nib leaves a flourish
-        card.style.left = (72 - 30) * s + "px"; card.style.top = 516 * s + "px"; card.style.width = 296 * s + "px";
+        card.style.left = tx + (72 - 30) * s + "px"; card.style.top = 516 * s + "px"; card.style.width = 296 * s + "px";
         const d = x > 220 ? -1 : 1, X = n => x + d * n;
         stroke.setAttribute("d", `M${x} 68C${x} 34 ${X(36)} 14 ${X(42)} 38S${X(8)} 62 ${X(20)} 34S${X(70)} 12 ${X(98)} 34S${X(150)} 52 ${X(172)} 32`);
       }
@@ -163,10 +173,14 @@
       label(); redraw();
     };
     const pick = i => { open = open === i ? -1 : i; show(); };
-    slots.forEach((g, i) => g.addEventListener("click", () => pick(i)));
+    slots.forEach((g, i) => g.addEventListener("click", e => { if (e.detail) g.blur(); pick(i); }));
     slots.forEach((g, i) => g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } }));
+    // clicking the case itself, or pressing Escape, puts the pen back
+    pc.addEventListener("click", e => { if (open >= 0 && !e.target.closest(".slot")) pick(open); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && open >= 0) pick(open); });
     card.addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (b) { PENS[open].ink = b.dataset.n; fill(); label(); redraw(); } });
     fill(); show();
+    requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add("ready")));
     const co = new ResizeObserver(layout);
     co.observe(stage); co.observe(card);
   }

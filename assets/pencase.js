@@ -1,16 +1,16 @@
 // Everything in the pen case and on the ink shelf. Edit the text and colors here.
 // Inks and their colors come from my Fountain Pen Companion collection.
-// [name, maker, color, bottle or cartridge]
+// [name, maker, color]
 const INKS = [
-  ["Melancholic Blue", "Teranishi Guitar", "#24477b", "bottle"],
-  ["Blue Black", "TWSBI", "#333c6c", "bottle"],
-  ["Baystate Blue", "Noodler’s", "#2d2acf", "bottle"],
-  ["Purple", "Pilot", "#6730a1", "cartridge"],
-  ["Monboddo’s Hat", "Diamine", "#471571", "bottle"],
-  ["Irori", "Sailor Shikiori", "#f62925", "bottle"],
-  ["Nostalgic Honey", "Teranishi Guitar", "#bb782d", "bottle"],
-  ["Jet Black", "Diamine", "#2e2b30", "bottle"],
-  ["Black Eel", "Noodler’s", "#1d1c1c", "bottle"],
+  ["Melancholic Blue", "Teranishi Guitar", "#24477b"],
+  ["Blue Black", "TWSBI", "#333c6c"],
+  ["Baystate Blue", "Noodler’s", "#2d2acf"],
+  ["Purple", "Pilot", "#6730a1"],
+  ["Monboddo’s Hat", "Diamine", "#471571"],
+  ["Irori", "Sailor Shikiori", "#f62925"],
+  ["Nostalgic Honey", "Teranishi Guitar", "#bb782d"],
+  ["Jet Black", "Diamine", "#2e2b30"],
+  ["Black Eel", "Noodler’s", "#1d1c1c"],
 ];
 
 // "shape" picks the drawing in penart.js: kakuno, twsbi, jinhao, energel or rotring.

@@ -3,7 +3,8 @@
 Plain HTML, CSS and JavaScript with no build step. Open `index.html` to preview.
 
 - **LinkedIn, GitHub, photo:** `assets/config.js`
-- **Home page text and projects:** `index.html`
+- **Home page text and projects:** `index.html`; the interactive parts are in `assets/projects.js`
+- **Economic data:** `assets/econ.js`, from FRED
 - **Longer project write-up:** copy `projects/_template.html`, then link to it from `index.html`
 - **Pens and inks:** `assets/pencase.js` (text and colors), `assets/penart.js` (drawings)
 - **Coursework:** `index.html`

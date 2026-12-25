@@ -75,53 +75,100 @@
   </div>
 </div></section>
 
-<!-- PROJECTS. To add one, copy an <article> in the "pair" section below.
-     For a longer write-up, copy projects/_template.html and link to it. -->
-<section class="band inked" id="projects"><div class="wrap">
-  <h2>Projects</h2>
-  <article class="feature">
-    <div>
-      <h3>A database of economists</h3>
-      <p class="meta">Research assistant, Michigan State University</p>
-      <dl class="steps">
-        <dt>The need</dt><dd>A research project needed consistent, structured information on a large group of economists.</dd>
-        <dt>What I did</dt><dd>I built a Python web-scraping pipeline to collect the public information, then cleaned and formatted it in Excel with the help of AI-assisted tools.</dd>
-        <dt>The result</dt><dd>A searchable research database covering more than 1,000 economists and 20,000 data points.</dd>
-      </dl>
-    </div>
-    <figure>
-      <div class="big">1,000+</div><p>economists in the database</p>
-      <div class="dots" role="img" aria-label="A grid of 1,000 dots"></div>
-      <figcaption>Each of these 1,000 dots stands for one economist.</figcaption>
-    </figure>
-  </article>
-</div></section>
+<!-- PROJECTS. Each project is a <article class="card"> in the gallery plus a matching <div class="detail">.
+     To add one, copy both and give the card's data-detail the detail's id. For a longer write-up, use projects/_template.html. -->
+<section class="band inked" id="projects">
+  <div class="ghead"><h2>Projects</h2>
+    <div class="gnav"><div class="tabs" id="tabs"></div>
+      <button type="button" id="gprev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="gplay" aria-label="Pause rotation"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+      <button type="button" id="gnext" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="track" id="track" role="region" aria-label="Project gallery" tabindex="0">
+    <article class="card paper" data-detail="d-msu" data-tab="Economist database">
+      <div><h3>A database of economists</h3><p class="meta">Research assistant, Michigan State University</p>
+        <p>I built a Python web-scraping pipeline that turned scattered public information into a clean, searchable research database.</p>
+        <p class="nums"><b>1,000+</b> economists <b>20,000+</b> data points</p>
+        <button type="button" class="btn solid more">Explore the project</button></div>
+      <figure><div class="dots" role="img" aria-label="A grid of 1,000 dots"></div><figcaption>1,000 dots, one per economist</figcaption></figure>
+    </article>
+    <article class="card paper" data-detail="d-fed" data-tab="FedChallenge">
+      <div><h3>FedChallenge</h3><p class="meta">Team member, Rice Economic Forum</p>
+        <p>What should U.S. monetary policy be, given current conditions? I researched the economy with my teammates, and we built a presentation with a policy recommendation.</p>
+        <p class="nums"><b>3</b> indicators: inflation, the labor market and GDP</p>
+        <button type="button" class="btn solid more">Explore the project</button></div>
+      <figure><svg class="line" id="mini" role="img" aria-label="Line chart of U.S. inflation since 2016"></svg><figcaption>U.S. inflation since 2016, percent a year</figcaption></figure>
+    </article>
+    <article class="card paper" data-detail="d-c2sc" data-tab="Second Chance">
+      <div><h3>From Charge to Second Chance</h3><p class="meta">Research committee analyst, ongoing</p>
+        <p>I find and verify public sources and draft plain-language explanations, so Houston residents can understand the criminal legal process.</p>
+        <p class="nums"><b>Rice</b> student-led, with partner attorneys reviewing</p>
+        <button type="button" class="btn solid more">Explore the project</button></div>
+      <figure><ol class="path"><li>Arrest</li><li>Bond</li><li>Charges</li><li>Outcome</li><li>Expunction</li></ol></figure>
+    </article>
+  </div>
 
-<section class="band"><div class="wrap pair">
-  <article>
-    <h3>FedChallenge</h3>
-    <p class="meta">Team member, Rice Economic Forum</p>
+  <div class="detail paper" id="d-msu" hidden>
     <dl class="steps">
-      <dt>The question</dt><dd>What should U.S. monetary policy be, given current conditions?</dd>
-      <dt>What I did</dt><dd>I researched inflation, the labor market and GDP using Federal Reserve and BLS data, and worked with teammates on the presentation and live Q&amp;A preparation.</dd>
-      <dt>The result</dt><dd>A competition presentation with a monetary policy recommendation.</dd>
+      <div><dt>The need</dt><dd>A research project needed consistent, structured information on a large group of economists.</dd></div>
+      <div><dt>What I did</dt><dd>I collected public information with a Python web-scraping pipeline, then cleaned and formatted it in Excel with the help of AI-assisted tools.</dd></div>
+      <div><dt>The result</dt><dd>A searchable research database covering more than 1,000 economists and 20,000 data points.</dd></div>
     </dl>
-  </article>
-  <article>
-    <h3>From Charge to Second Chance</h3>
-    <p class="meta">Research committee analyst, ongoing</p>
+    <div class="play"><div>
+      <h4>Follow one record through the pipeline</h4>
+      <div class="seg" id="recseg" role="group" aria-label="Pipeline stage"></div>
+      <div id="record" aria-live="polite"></div>
+      <p class="note">A made-up record, to show the idea.</p>
+      </div><div>
+      <h4><label for="scale">Scale it up</label></h4>
+      <input type="range" id="scale" min="10" max="1000" step="10" value="400">
+      <svg id="people" viewBox="0 0 500 200" aria-hidden="true"></svg>
+      <p id="scaleout" aria-live="polite"></p>
+    </div></div>
+  </div>
+
+  <div class="detail paper" id="d-fed" hidden>
     <dl class="steps">
-      <dt>The need</dt><dd>Houston residents need clear, reliable information about the criminal legal process, from arrest and bond to expunction.</dd>
-      <dt>What I do</dt><dd>I find and verify public sources, and draft plain-language explanations and workshop slides for partner attorneys to review.</dd>
-      <dt>What it supports</dt><dd>A Rice student-led legal literacy initiative, including a directory of legal, employment and reentry resources.</dd>
+      <div><dt>The question</dt><dd>What should U.S. monetary policy be, given current conditions?</dd></div>
+      <div><dt>What I did</dt><dd>I researched inflation, the labor market and GDP using Federal Reserve and BLS data, and worked with teammates on the presentation and live Q&amp;A preparation.</dd></div>
+      <div><dt>The result</dt><dd>A competition presentation with a monetary policy recommendation.</dd></div>
     </dl>
-  </article>
-</div></section>
+    <div class="play"><div>
+      <h4>The economy since 2016</h4>
+      <div class="seg" id="econseg" role="group" aria-label="Indicator"></div>
+      <p class="readout"><b id="econval"></b> <span id="econunit"></span></p>
+      <svg class="line" id="econ" tabindex="0" role="img"></svg>
+      <p class="note" id="econsrc"></p>
+      </div><div>
+      <h4>Set the rate yourself</h4>
+      <div class="sliders">
+        <label for="infl">Inflation <output id="inflv"></output></label><input type="range" id="infl" min="0" max="9" step="0.1">
+        <label for="gap">Output gap <output id="gapv"></output></label><input type="range" id="gap" min="-6" max="6" step="0.5" value="0">
+      </div>
+      <p class="readout"><b id="taylor"></b> <span id="taylorcmp"></span></p>
+      <p class="note">Uses the 1993 Taylor rule, a textbook formula. It isn’t our team’s recommendation. The output gap is how far the economy is above or below its potential.</p>
+    </div></div>
+  </div>
+
+  <div class="detail paper" id="d-c2sc" hidden>
+    <dl class="steps">
+      <div><dt>The need</dt><dd>Houston residents need clear, reliable information about the criminal legal process, from arrest and bond to expunction.</dd></div>
+      <div><dt>What I do</dt><dd>I find and verify public sources, and draft plain-language explanations and workshop slides for partner attorneys to review.</dd></div>
+      <div><dt>What it supports</dt><dd>A Rice student-led legal literacy initiative, including a directory of legal, employment and reentry resources.</dd></div>
+    </dl>
+    <div class="play"><div>
+      <h4>Walk through the process</h4>
+      <div class="seg" id="lawseg" role="group" aria-label="Step in the process"></div>
+      <div id="law" aria-live="polite"></div>
+      <p class="note">General definitions written for this site. They aren’t legal advice or the program’s own materials.</p>
+    </div></div>
+  </div>
+</section>
 
 <section class="band pens" id="pens"><div class="wrap desk">
   <div>
     <h2>What’s in my pen case</h2>
-    <p class="sub">I’m a fountain pen and stationery enthusiast, which explains the dot grid. Click a pen to pull it out.</p>
+    <p class="sub">I’m a fountain pen and stationery enthusiast, which explains the dot grid. Click a pen to pull it out, and again to put it back.</p>
     <div class="stage"><svg id="case" viewBox="30 0 380 860" role="group" aria-label="Pens in the case"></svg><div id="blurb" aria-live="polite"></div></div>
   </div>
   <div>
@@ -141,5 +188,5 @@
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">Jonathan Xu, Houston, Texas</div></footer>
-<script src="assets/config.js"></script><script src="assets/penart.js"></script><script src="assets/pencase.js"></script><script src="assets/site.js"></script>
+<script src="assets/config.js"></script><script src="assets/penart.js"></script><script src="assets/pencase.js"></script><script src="assets/econ.js"></script><script src="assets/projects.js"></script><script src="assets/site.js"></script>
 </body></html>
