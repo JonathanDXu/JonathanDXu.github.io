@@ -12,7 +12,7 @@
 <meta property="og:description" content="Economics and statistics at Rice University. Projects, CV and contact.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +105,13 @@
         <button type="button" class="btn solid more">Explore the project</button></div>
       <figure><ol class="path"><li>Arrest</li><li>Bond</li><li>Charges</li><li>Outcome</li><li>Expunction</li></ol></figure>
     </article>
+    <article class="card paper" data-detail="d-wealth" data-tab="American wealth">
+      <div><h3>Sixty years of American wealth</h3><p class="meta">Independent project</p>
+        <p>Which parts of the country kept up with national wealth, and which fell behind? Press play to watch sixty years go by, or click an area to see its value.</p>
+        <p class="nums"><b>741</b> local labor markets <b>1960–2020</b></p>
+        <button type="button" class="btn solid more">Explore the project</button></div>
+      <figure class="mapfig"><iframe data-src="projects/wealth-map-slide.html" title="Interactive map of household wealth in U.S. commuting zones, 1960 to 2020"></iframe><figcaption>Median household wealth, where 100 is the national median. Estimated by a model, not observed.</figcaption></figure>
+    </article>
   </div>
 
   <div class="detail paper" id="d-fed" hidden>
@@ -135,6 +142,20 @@
       <p class="note">General definitions written for this site. They aren’t legal advice or the program’s own materials.</p>
     </div></div>
   </div>
+
+  <div class="detail paper" id="d-wealth" hidden>
+    <dl class="steps">
+      <div><dt>The question</dt><dd>Which U.S. labor markets kept up with national wealth from 1960 to 2020, and which fell behind?</dd></div>
+      <div><dt>What I did</dt><dd>I compared each area’s median household wealth with the national median, then measured how much places kept their rank, caught up and spread apart.</dd></div>
+      <div><dt>The result</dt><dd>An area’s 1960 rank only partly predicts its 2020 rank: the rank correlation is 0.47, where 1 would mean the same order. Places have spread further apart since 1980.</dd></div>
+    </dl>
+    <div class="play"><div>
+      <h4>See any area’s full history</h4>
+      <p>Search for a place, compare two side by side, and switch the map to change since 1960 or to inequality. It also has the findings and their limits.</p>
+      <p><a class="btn solid" href="projects/wealth-map.html" target="_blank" rel="noopener">Open the full map</a></p>
+      <p class="note">Error in the estimates can make the link between 1960 and 2020 look weaker than it was, and adds to the spread. Data: <a href="https://doi.org/10.1038/s41597-024-03059-9">GEOWEALTH-US</a> (Suss, Kemeny and Connor, 2024), from the authors’ <a href="https://github.com/jhsuss/wealth-inequality">GPL-3.0 repository</a>.</p>
+    </div></div>
+  </div>
 </section>
 
 <section class="band pens" id="pens"><div class="wrap desk">
@@ -160,5 +181,5 @@
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">Jonathan Xu, Houston, Texas</div></footer>
-<script src="assets/config.js?v=2"></script><script src="assets/penart.js?v=2"></script><script src="assets/pencase.js?v=2"></script><script src="assets/econ.js"></script><script src="assets/projects.js?v=3"></script><script src="assets/site.js?v=2"></script>
+<script src="assets/config.js?v=2"></script><script src="assets/penart.js?v=2"></script><script src="assets/pencase.js?v=2"></script><script src="assets/econ.js"></script><script src="assets/projects.js?v=4"></script><script src="assets/site.js?v=2"></script>
 </body></html>

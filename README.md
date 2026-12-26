@@ -8,6 +8,7 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` to preview.
 - **Home page text and projects:** `index.html`; the interactive parts are in `assets/projects.js`
 - **Economic data:** refreshed on weekdays by `.github/workflows/update-data.yml`. Run `git pull` before editing, since it may have added a commit
 - **Longer project write-up:** copy `projects/_template.html`, then link to it from `index.html`
+- **American wealth map:** `projects/wealth-map.html` and `projects/wealth-map-slide.html` are copied from the wealth-map project’s `output/` folder. Rebuild them there instead of editing them here
 - **Pens and inks:** `assets/pencase.js` (text and colors), `assets/penart.js` (drawings)
 - **Coursework:** `index.html`
 - **CV:** edit `cv.html`, open it in a browser, print to PDF (headers and footers off), and save over `assets/Jonathan_Xu_CV.pdf`

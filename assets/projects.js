@@ -72,6 +72,13 @@
   keep.observe(track);
   setPlay(); paint();
 
+  // ---- American wealth: load the map when the gallery is near, and stop rotating once someone uses it
+  const map = $(".mapfig iframe");
+  const near = new IntersectionObserver(e => { if (e[0].isIntersecting) { map.src = map.dataset.src; near.disconnect(); } }, { rootMargin: "800px 0px" });
+  near.observe(track);
+  map.addEventListener("load", () => map.contentDocument?.addEventListener("pointerdown", stop));
+  addEventListener("blur", () => { if (document.activeElement === map) stop(); });
+
   // ---- FedChallenge
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const when = (s, i) => { const m = i * s.step; return s.step === 3 ? `Q${m % 12 / 3 + 1} ${2016 + Math.floor(m / 12)}` : `${MON[m % 12]} ${2016 + Math.floor(m / 12)}`; };
