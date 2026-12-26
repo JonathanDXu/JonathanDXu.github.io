@@ -99,6 +99,9 @@ p{margin:0;max-width:68ch}
 .inked .paper a{color:var(--ink)}
 .inked .paper .btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
 .inked .paper .btn.solid:hover{background:#fff;color:var(--ink)}
+.inked .paper .btn:not(.solid){background:#fff;color:var(--ink);border-color:var(--ink)}
+.inked .paper .btn:not(.solid):hover{background:var(--ink);color:#fff}
+.play .btn{margin:0 .35rem .5rem 0}
 .card{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:center;opacity:.45;transition:opacity .35s;cursor:pointer}
 .card.now{opacity:1;cursor:auto}
 .card figure{margin:0}
