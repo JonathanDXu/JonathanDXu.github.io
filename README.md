@@ -1,20 +1,28 @@
-# Personal website
+# Jonathan Xu’s personal website
 
-Plain HTML, CSS and JavaScript with no build step. Open `index.html` to preview.
+The source for [jonathandxu.github.io](https://jonathandxu.github.io), a site about my economics and statistics work at Rice University, and my fountain pens.
 
-- **LinkedIn, GitHub:** `assets/config.js`
-- **About photos:** `assets/jonathan-xu.jpg` (square) and `assets/lovett-hall.webp` (banner, set in `style.css`)
-- **After changing a CSS or JS file:** raise the `?v=` number on its links in the HTML files, so visitors don’t get an old copy
-- **Home page text and projects:** `index.html`; the interactive parts are in `assets/projects.js`
-- **Economic data:** refreshed on weekdays by `.github/workflows/update-data.yml`. Run `git pull` before editing, since it may have added a commit
-- **Longer project write-up:** copy `projects/_template.html`, then link to it from `index.html`
-- **American wealth map:** `projects/wealth-map.html` and `projects/wealth-map-slide.html` are copied from the wealth-map project’s `output/` folder. Rebuild them there instead of editing them here
-- **Pens and inks:** `assets/pencase.js` (text and colors), `assets/penart.js` (drawings)
-- **Coursework:** `index.html`
-- **CV:** edit `cv.html`, open it in a browser, print to PDF (headers and footers off), and save over `assets/Jonathan_Xu_CV.pdf`
+It is plain HTML, CSS and JavaScript with no framework or build step. GitHub Pages publishes it from the `main` branch.
 
-## Publish on GitHub Pages
+## What’s on the site
 
-1. Create a public repository named `<your-username>.github.io`.
-2. Push these files to its `main` branch.
-3. In Settings > Pages, deploy from `main`, folder `/ (root)`.
+- **Projects:** a slideshow of my work, where each slide opens into the question, what I did and the result. The American wealth slide has a playable map.
+- **American wealth map:** the full interactive page for *Sixty Years of American Wealth*. Its data, analysis and code are in the [wealth-map repository](https://github.com/JonathanDXu/wealth-map).
+- **Economic data:** U.S. inflation, unemployment, GDP growth and the federal funds rate since 2016, from [FRED](https://fred.stlouisfed.org).
+- **Coursework and CV:** the CV is a web page, with a PDF version.
+- **Pen case and ink shelf:** drawings of my fountain pens and inks. Clicking a pen pulls it out of the case.
+
+## How it is organized
+
+| File | Contents |
+|---|---|
+| `index.html` | The home page: about, coursework, projects, pens and contact |
+| `cv.html` | The CV page, which is also the source of `assets/Jonathan_Xu_CV.pdf` |
+| `projects/` | The wealth map pages, which are copies of the wealth-map project’s output, and a template for longer write-ups |
+| `assets/style.css` | The styles shared by every page except the map pages |
+| `assets/projects.js` | The project slideshow |
+| `assets/pencase.js`, `assets/penart.js` | The pen descriptions and colors, and the drawings |
+| `assets/config.js` | The LinkedIn and GitHub addresses |
+| `assets/econ.js` | The economic data, written by `scripts/update_econ.py` |
+
+A GitHub Actions workflow, `.github/workflows/update-data.yml`, refreshes the economic data on weekdays and commits it when something has changed. Links to the styles and scripts carry a version number (`?v=`), which rises with each change so that browsers load the current copy.
