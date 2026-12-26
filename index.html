@@ -1,185 +1,393 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
-<title>Jonathan Xu | Economics and Statistics, Rice University</title>
-<meta name="description" content="Jonathan Xu studies Mathematical Economic Analysis and Statistics at Rice University. Projects, CV and contact.">
-<meta property="og:title" content="Jonathan Xu">
-<meta property="og:description" content="Economics and statistics at Rice University. Projects, CV and contact.">
-<meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=5">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+  <title>Jonathan Xu | Economics and Statistics, Rice University</title>
+  <meta name="description" content="Jonathan Xu studies Mathematical Economic Analysis and Statistics at Rice University. Projects, CV and contact.">
+  <meta property="og:title" content="Jonathan Xu">
+  <meta property="og:description" content="Economics and statistics at Rice University. Projects, CV and contact.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-  <a class="name" href="#main">Jonathan Xu</a>
-  <nav aria-label="Main"><a class="wide" href="#about">About</a><a href="#coursework">Courses</a><a href="#projects">Projects</a><a href="cv.html">CV</a><a href="#contact">Contact</a></nav>
-</div></header>
+  <a class="skip" href="#main">Skip to content</a>
 
-<main id="main">
-<section class="hero"><div class="wrap">
-  <div>
-    <h1>Jonathan Xu</h1>
-    <p class="lead">I study Mathematical Economic Analysis and Statistics at Rice University, and I like using data to work through economic and policy questions.</p>
-    <p class="lead">I’m looking for research assistant work in economics.</p>
-    <div class="links">
-      <a class="btn solid" href="cv.html">View CV</a>
-      <a class="btn" data-link="github" hidden>GitHub</a>
-      <a class="btn" data-link="linkedin" hidden>LinkedIn</a>
+  <!-- MENU -->
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="#main">Jonathan Xu</a>
+      <nav aria-label="Main">
+        <a class="wide" href="#about">About</a>
+        <a href="#coursework">Courses</a>
+        <a href="#projects">Projects</a>
+        <a href="cv.html">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-  </div>
-  <div class="plot">
+  </header>
 
-    <svg id="fit" role="img" aria-label="Scatter plot of simulated data with a least-squares line drawn by a fountain pen"></svg>
-    <div class="read"><output id="stats"></output><span>Simulated data <button type="button" id="add">Add a point</button><button type="button" id="reset">Reset</button></span></div>
-    <p class="hint">Click the paper to add a point. The pen refits the line.</p>
-  </div>
-</div></section>
+  <main id="main">
 
-<section class="band" id="about">
-  <div class="campus" role="img" aria-label="Lovett Hall at Rice University, seen from above the surrounding oak trees"></div>
-  <div class="wrap about">
-    <img class="me" src="assets/jonathan-xu.jpg" alt="Jonathan Xu, smiling, in a navy suit and blue tie">
-    <div class="body"><h2>About me</h2>
-      <p>I’m a first-year student at Rice University, originally from Troy, Michigan, studying Mathematical Economic Analysis and Statistics. I plan to pursue a doctorate in economics and work as an economic researcher.</p>
-      <p>As a research assistant for a project at Michigan State University, I built a Python pipeline that collects public information on more than 1,000 economists into one searchable database. For Rice’s FedChallenge team, I researched inflation, the labor market and GDP using Federal Reserve and BLS data.</p>
-      <p>I’m also a research analyst for From Charge to Second Chance, where I find and verify public sources on the criminal legal process and draft plain-language explanations for Houston community members.</p>
-    </div>
-    <dl class="facts">
-      <div><dt>Studying</dt><dd>B.A. in Mathematical Economic Analysis and B.S. in Statistics, expected May 2030</dd></div>
-      <div><dt>Honors</dt><dd>National Merit Finalist</dd></div>
-      <div><dt>Tools</dt><dd>Python (NumPy, Pandas, Matplotlib), Excel</dd></div>
-      <div><dt>Languages</dt><dd>English (native), Mandarin (conversational)</dd></div>
-    </dl>
-  </div>
-</section>
+    <!-- TOP OF THE PAGE: name, introduction and the line-fitting plot -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Jonathan Xu</h1>
+          <p class="lead">
+            I study Mathematical Economic Analysis and Statistics at Rice University, and I like
+            using data to work through economic and policy questions.
+          </p>
+          <p class="lead">I’m looking for research assistant work in economics.</p>
+          <div class="links">
+            <a class="btn solid" href="cv.html">View CV</a>
+            <a class="btn" data-link="github" hidden>GitHub</a>
+            <a class="btn" data-link="linkedin" hidden>LinkedIn</a>
+          </div>
+        </div>
+        <div class="plot">
+          <svg id="fit" role="img" aria-label="Scatter plot of simulated data with a least-squares line drawn by a fountain pen"></svg>
+          <div class="read">
+            <output id="stats"></output>
+            <span>
+              Simulated data
+              <button type="button" id="add">Add a point</button><button type="button" id="reset">Reset</button>
+            </span>
+          </div>
+          <p class="hint">Click the paper to add a point. The pen refits the line.</p>
+        </div>
+      </div>
+    </section>
 
-<section class="band courses" id="coursework"><div class="wrap">
-  <h2>Coursework</h2>
-  <!-- When a planned course is finished, remove class="next" and update its term. -->
-  <div class="subjects">
-    <div><h3>Economics</h3><ul>
-      <li><b>Principles of Economics</b><span>ECON 100, Fall 2026</span></li>
-      <li class="next"><b>Microeconomics</b><span>ECON 200, planned for Spring 2027</span></li>
-      <li class="next"><b>Applied Econometrics</b><span>ECON 209, planned for Spring 2027</span></li>
-    </ul></div>
-    <div><h3>Statistics and mathematics</h3><ul>
-      <li><b>Probability and Statistics</b><span>STAT 310, Fall 2026</span></li>
-      <li><b>Multivariable Calculus</b><span>MATH 212, Fall 2026</span></li>
-      <li class="next"><b>Elements of Analysis</b><span>MATH 302, planned for Spring 2027</span></li>
-    </ul></div>
-    <div><h3>Computing and humanities</h3><ul>
-      <li class="next"><b>Computational Thinking</b><span>COMP 140, planned for Spring 2027</span></li>
-      <li><b>Life Writing</b><span>FWIS 119, Fall 2026</span></li>
-      <li><b>First Year Spanish I</b><span>SPAN 141, Fall 2026</span></li>
-    </ul></div>
-  </div>
-</div></section>
+    <!-- ABOUT ME -->
+    <section class="band" id="about">
+      <div class="campus" role="img" aria-label="Lovett Hall at Rice University, seen from above the surrounding oak trees"></div>
+      <div class="wrap about">
+        <img class="me" src="assets/jonathan-xu.jpg" alt="Jonathan Xu, smiling, in a navy suit and blue tie">
+        <div class="body">
+          <h2>About me</h2>
+          <p>
+            I’m a first-year student at Rice University, originally from Troy, Michigan, studying
+            Mathematical Economic Analysis and Statistics. I plan to pursue a doctorate in
+            economics and work as an economic researcher.
+          </p>
+          <p>
+            As a research assistant for a project at Michigan State University, I built a Python
+            pipeline that collects public information on more than 1,000 economists into one
+            searchable database. For Rice’s FedChallenge team, I researched inflation, the labor
+            market and GDP using Federal Reserve and BLS data.
+          </p>
+          <p>
+            I’m also a research analyst for From Charge to Second Chance, where I find and verify
+            public sources on the criminal legal process and draft plain-language explanations for
+            Houston community members.
+          </p>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt>Studying</dt>
+            <dd>B.A. in Mathematical Economic Analysis and B.S. in Statistics, expected May 2030</dd>
+          </div>
+          <div>
+            <dt>Honors</dt>
+            <dd>National Merit Finalist</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Python (NumPy, Pandas, Matplotlib), Excel</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>English (native), Mandarin (conversational)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-<!-- PROJECTS. Each project is a <article class="card"> in the gallery plus a matching <div class="detail">.
-     To add one, copy both and give the card's data-detail the detail's id. For a longer write-up, use projects/_template.html. -->
-<section class="band inked" id="projects">
-  <div class="ghead"><h2>Projects</h2>
-    <div class="gnav"><div class="tabs" id="tabs"></div>
-      <button type="button" id="gprev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" id="gplay" aria-label="Pause rotation"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
-      <button type="button" id="gnext" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  </div>
-  <div class="track" id="track" role="region" aria-label="Project gallery" tabindex="0">
-    <article class="card paper" data-detail="d-fed" data-tab="FedChallenge">
-      <div><h3>FedChallenge</h3><p class="meta">Team member, Rice Economic Forum</p>
-        <p>What should U.S. monetary policy be, given current conditions? I mainly did the research on current economic conditions behind our team’s policy recommendation.</p>
-        <p class="nums"><b>3</b> indicators: inflation, the labor market and GDP</p>
-        <button type="button" class="btn solid more">Explore the project</button></div>
-      <figure><svg class="line" id="mini" role="img" aria-label="Line chart of U.S. inflation since 2016"></svg><figcaption>U.S. inflation since 2016, percent a year</figcaption></figure>
-    </article>
-    <article class="card paper" data-detail="d-c2sc" data-tab="Second Chance">
-      <div><h3>From Charge to Second Chance</h3><p class="meta">Research committee analyst, ongoing</p>
-        <p>I find and verify public sources and draft plain-language explanations, so Houston residents can understand the criminal legal process.</p>
-        <p class="nums"><b>Rice</b> student-led, with partner attorneys reviewing</p>
-        <button type="button" class="btn solid more">Explore the project</button></div>
-      <figure><ol class="path"><li>Arrest</li><li>Bond</li><li>Charges</li><li>Outcome</li><li>Expunction</li></ol></figure>
-    </article>
-    <article class="card paper" data-detail="d-wealth" data-tab="American wealth">
-      <div><h3>Sixty years of American wealth</h3><p class="meta">Independent project</p>
-        <p>Which parts of the country kept up with national wealth, and which fell behind? Press play to watch sixty years go by, or click an area to see its value.</p>
-        <p class="nums"><b>741</b> local labor markets <b>1960–2020</b></p>
-        <button type="button" class="btn solid more">Explore the project</button></div>
-      <figure class="mapfig"><iframe data-src="projects/wealth-map-slide.html" title="Interactive map of household wealth in U.S. commuting zones, 1960 to 2020"></iframe><figcaption>Median household wealth, where 100 is the national median. Estimated by a model, not observed.</figcaption></figure>
-    </article>
-  </div>
+    <!-- COURSEWORK -->
+    <section class="band courses" id="coursework">
+      <div class="wrap">
+        <h2>Coursework</h2>
 
-  <div class="detail paper" id="d-fed" hidden>
-    <dl class="steps">
-      <div><dt>The question</dt><dd>What should U.S. monetary policy be, given current conditions?</dd></div>
-      <div><dt>What I did</dt><dd>Mainly research: I studied inflation, the labor market and GDP using Federal Reserve and BLS data to support the team’s recommendation.</dd></div>
-      <div><dt>The result</dt><dd>A team competition presentation with a monetary policy recommendation.</dd></div>
-    </dl>
-    <div class="play"><div>
-      <h4>The economy since 2016</h4>
-      <div class="seg" id="econseg" role="group" aria-label="Indicator"></div>
-      <p class="readout"><b id="econval"></b> <span id="econunit"></span></p>
-      <svg class="line" id="econ" tabindex="0" role="img"></svg>
-      <p class="note" id="econsrc"></p>
-    </div></div>
-  </div>
+        <!-- When a planned course is finished, remove class="next" and update its term. -->
+        <div class="subjects">
+          <div>
+            <h3>Economics</h3>
+            <ul>
+              <li><b>Principles of Economics</b><span>ECON 100, Fall 2026</span></li>
+              <li class="next"><b>Microeconomics</b><span>ECON 200, planned for Spring 2027</span></li>
+              <li class="next"><b>Applied Econometrics</b><span>ECON 209, planned for Spring 2027</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Statistics and mathematics</h3>
+            <ul>
+              <li><b>Probability and Statistics</b><span>STAT 310, Fall 2026</span></li>
+              <li><b>Multivariable Calculus</b><span>MATH 212, Fall 2026</span></li>
+              <li class="next"><b>Elements of Analysis</b><span>MATH 302, planned for Spring 2027</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Computing and humanities</h3>
+            <ul>
+              <li class="next"><b>Computational Thinking</b><span>COMP 140, planned for Spring 2027</span></li>
+              <li><b>Life Writing</b><span>FWIS 119, Fall 2026</span></li>
+              <li><b>First Year Spanish I</b><span>SPAN 141, Fall 2026</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <div class="detail paper" id="d-c2sc" hidden>
-    <dl class="steps">
-      <div><dt>The need</dt><dd>Houston residents need clear, reliable information about the criminal legal process, from arrest and bond to expunction.</dd></div>
-      <div><dt>What I do</dt><dd>I find and verify public sources, and draft plain-language explanations and workshop slides for partner attorneys to review.</dd></div>
-      <div><dt>What it supports</dt><dd>A Rice student-led legal literacy initiative, including a directory of legal, employment and reentry resources.</dd></div>
-    </dl>
-    <div class="play"><div>
-      <h4>Walk through the process</h4>
-      <div class="seg" id="lawseg" role="group" aria-label="Step in the process"></div>
-      <div id="law" aria-live="polite"></div>
-      <p class="note">General definitions written for this site. They aren’t legal advice or the program’s own materials.</p>
-    </div></div>
-  </div>
+    <!-- PROJECTS. Each project is a <article class="card"> in the gallery plus a matching <div class="detail">.
+         To add one, copy both and give the card's data-detail the detail's id. For a longer write-up, use projects/_template.html. -->
+    <section class="band inked" id="projects">
+      <div class="ghead">
+        <h2>Projects</h2>
+        <div class="gnav">
+          <div class="tabs" id="tabs"></div>
+          <button type="button" id="gprev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="gplay" aria-label="Pause rotation"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+          <button type="button" id="gnext" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="track" id="track" role="region" aria-label="Project gallery" tabindex="0">
 
-  <div class="detail paper" id="d-wealth" hidden>
-    <dl class="steps">
-      <div><dt>The question</dt><dd>Which U.S. labor markets kept up with national wealth from 1960 to 2020, and which fell behind?</dd></div>
-      <div><dt>What I did</dt><dd>I compared each area’s median household wealth with the national median, then measured how much places kept their rank, caught up and spread apart.</dd></div>
-      <div><dt>The result</dt><dd>An area’s 1960 rank only partly predicts its 2020 rank: the rank correlation is 0.47, where 1 would mean the same order. Places have spread further apart since 1980.</dd></div>
-    </dl>
-    <div class="play"><div>
-      <h4>See any area’s full history</h4>
-      <p>Search for a place, compare two side by side, and switch the map to change since 1960 or to inequality. It also has the findings and their limits.</p>
-      <p><a class="btn solid" href="projects/wealth-map.html" target="_blank" rel="noopener">Open the full map</a> <a class="btn" href="https://github.com/JonathanDXu/wealth-map" target="_blank" rel="noopener">View the code</a></p>
-      <p class="note">Error in the estimates can make the link between 1960 and 2020 look weaker than it was, and adds to the spread. Data: <a href="https://doi.org/10.1038/s41597-024-03059-9">GEOWEALTH-US</a> (Suss, Kemeny and Connor, 2024), from the authors’ <a href="https://github.com/jhsuss/wealth-inequality">GPL-3.0 repository</a>.</p>
-    </div></div>
-  </div>
-</section>
+        <!-- Slide: FedChallenge -->
+        <article class="card paper" data-detail="d-fed" data-tab="FedChallenge">
+          <div>
+            <h3>FedChallenge</h3>
+            <p class="meta">Team member, Rice Economic Forum</p>
+            <p>
+              What should U.S. monetary policy be, given current conditions? I mainly did the
+              research on current economic conditions behind our team’s policy recommendation.
+            </p>
+            <p class="nums"><b>3</b> indicators: inflation, the labor market and GDP</p>
+            <button type="button" class="btn solid more">Explore the project</button>
+          </div>
+          <figure>
+            <svg class="line" id="mini" role="img" aria-label="Line chart of U.S. inflation since 2016"></svg>
+            <figcaption>U.S. inflation since 2016, percent a year</figcaption>
+          </figure>
+        </article>
 
-<section class="band pens" id="pens"><div class="wrap desk">
-  <div>
-    <h2>What’s in my pen case</h2>
-    <p class="sub">I’m a fountain pen and stationery enthusiast, which explains the dot grid. Click a pen to pull it out, and again to put it back.</p>
-    <div class="stage"><svg id="case" viewBox="30 0 380 860" role="group" aria-label="Pens in the case"></svg><div id="blurb" aria-live="polite"></div></div>
-  </div>
-  <div>
-    <h2>The ink shelf</h2>
-    <p class="sub">These are the inks I own. Pick one and the whole site will be written in it.</p>
-    <div class="inks" id="inks"></div>
-  </div>
-</div></section>
+        <!-- Slide: From Charge to Second Chance -->
+        <article class="card paper" data-detail="d-c2sc" data-tab="Second Chance">
+          <div>
+            <h3>From Charge to Second Chance</h3>
+            <p class="meta">Research committee analyst, ongoing</p>
+            <p>
+              I find and verify public sources and draft plain-language explanations, so Houston
+              residents can understand the criminal legal process.
+            </p>
+            <p class="nums"><b>Rice</b> student-led, with partner attorneys reviewing</p>
+            <button type="button" class="btn solid more">Explore the project</button>
+          </div>
+          <figure>
+            <ol class="path">
+              <li>Arrest</li>
+              <li>Bond</li>
+              <li>Charges</li>
+              <li>Outcome</li>
+              <li>Expunction</li>
+            </ol>
+          </figure>
+        </article>
 
-<section class="band inked contact" id="contact"><div class="wrap">
-  <div><h2>Get in touch</h2><a class="mail" href="mailto:jdx1@rice.edu">jdx1@rice.edu</a></div>
-  <div class="links">
-    <a class="btn" data-link="linkedin" hidden>LinkedIn</a>
-    <a class="btn" data-link="github" hidden>GitHub</a>
-    <a class="btn" href="assets/Jonathan_Xu_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-  </div>
-</div></section>
-</main>
-<footer class="foot"><div class="wrap">Jonathan Xu, Houston, Texas</div></footer>
-<script src="assets/config.js?v=2"></script><script src="assets/penart.js?v=2"></script><script src="assets/pencase.js?v=2"></script><script src="assets/econ.js"></script><script src="assets/projects.js?v=4"></script><script src="assets/site.js?v=2"></script>
-</body></html>
+        <!-- Slide: American wealth -->
+        <article class="card paper" data-detail="d-wealth" data-tab="American wealth">
+          <div>
+            <h3>Sixty years of American wealth</h3>
+            <p class="meta">Independent project</p>
+            <p>
+              Which parts of the country kept up with national wealth, and which fell behind?
+              Press play to watch sixty years go by, or click an area to see its value.
+            </p>
+            <p class="nums"><b>741</b> local labor markets <b>1960–2020</b></p>
+            <button type="button" class="btn solid more">Explore the project</button>
+          </div>
+          <figure class="mapfig">
+            <iframe data-src="projects/wealth-map-slide.html" title="Interactive map of household wealth in U.S. commuting zones, 1960 to 2020"></iframe>
+            <figcaption>
+              Median household wealth, where 100 is the national median. Estimated by a model,
+              not observed.
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <!-- Details: FedChallenge -->
+      <div class="detail paper" id="d-fed" hidden>
+        <dl class="steps">
+          <div>
+            <dt>The question</dt>
+            <dd>What should U.S. monetary policy be, given current conditions?</dd>
+          </div>
+          <div>
+            <dt>What I did</dt>
+            <dd>
+              Mainly research: I studied inflation, the labor market and GDP using Federal
+              Reserve and BLS data to support the team’s recommendation.
+            </dd>
+          </div>
+          <div>
+            <dt>The result</dt>
+            <dd>A team competition presentation with a monetary policy recommendation.</dd>
+          </div>
+        </dl>
+        <div class="play">
+          <div>
+            <h4>The economy since 2016</h4>
+            <div class="seg" id="econseg" role="group" aria-label="Indicator"></div>
+            <p class="readout">
+              <b id="econval"></b>
+              <span id="econunit"></span>
+            </p>
+            <svg class="line" id="econ" tabindex="0" role="img"></svg>
+            <p class="note" id="econsrc"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details: From Charge to Second Chance -->
+      <div class="detail paper" id="d-c2sc" hidden>
+        <dl class="steps">
+          <div>
+            <dt>The need</dt>
+            <dd>
+              Houston residents need clear, reliable information about the criminal legal
+              process, from arrest and bond to expunction.
+            </dd>
+          </div>
+          <div>
+            <dt>What I do</dt>
+            <dd>
+              I find and verify public sources, and draft plain-language explanations and
+              workshop slides for partner attorneys to review.
+            </dd>
+          </div>
+          <div>
+            <dt>What it supports</dt>
+            <dd>
+              A Rice student-led legal literacy initiative, including a directory of legal,
+              employment and reentry resources.
+            </dd>
+          </div>
+        </dl>
+        <div class="play">
+          <div>
+            <h4>Walk through the process</h4>
+            <div class="seg" id="lawseg" role="group" aria-label="Step in the process"></div>
+            <div id="law" aria-live="polite"></div>
+            <p class="note">
+              General definitions written for this site. They aren’t legal advice or the
+              program’s own materials.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details: American wealth -->
+      <div class="detail paper" id="d-wealth" hidden>
+        <dl class="steps">
+          <div>
+            <dt>The question</dt>
+            <dd>
+              Which U.S. labor markets kept up with national wealth from 1960 to 2020, and which
+              fell behind?
+            </dd>
+          </div>
+          <div>
+            <dt>What I did</dt>
+            <dd>
+              I compared each area’s median household wealth with the national median, then
+              measured how much places kept their rank, caught up and spread apart.
+            </dd>
+          </div>
+          <div>
+            <dt>The result</dt>
+            <dd>
+              An area’s 1960 rank only partly predicts its 2020 rank: the rank correlation is
+              0.47, where 1 would mean the same order. Places have spread further apart since
+              1980.
+            </dd>
+          </div>
+        </dl>
+        <div class="play">
+          <div>
+            <h4>See any area’s full history</h4>
+            <p>
+              Search for a place, compare two side by side, and switch the map to change since
+              1960 or to inequality. It also has the findings and their limits.
+            </p>
+            <p>
+              <a class="btn solid" href="projects/wealth-map.html" target="_blank" rel="noopener">Open the full map</a>
+              <a class="btn" href="https://github.com/JonathanDXu/wealth-map" target="_blank" rel="noopener">View the code</a>
+            </p>
+            <p class="note">
+              Error in the estimates can make the link between 1960 and 2020 look weaker than it
+              was, and adds to the spread. Data:
+              <a href="https://doi.org/10.1038/s41597-024-03059-9">GEOWEALTH-US</a> (Suss,
+              Kemeny and Connor, 2024), from the authors’
+              <a href="https://github.com/jhsuss/wealth-inequality">GPL-3.0 repository</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEN CASE AND INK SHELF. The pens and inks themselves are listed in assets/pencase.js. -->
+    <section class="band pens" id="pens">
+      <div class="wrap desk">
+        <div>
+          <h2>What’s in my pen case</h2>
+          <p class="sub">
+            I’m a fountain pen and stationery enthusiast, which explains the dot grid. Click a pen
+            to take it out and open it, and again to put it back.
+          </p>
+          <div class="stage">
+            <svg id="case" viewBox="30 0 380 860" role="group" aria-label="Pens in the case"></svg>
+            <div id="blurb" aria-live="polite"></div>
+          </div>
+        </div>
+        <div>
+          <h2>The ink shelf</h2>
+          <p class="sub">These are the inks I own. Pick one and the whole site will be written in it.</p>
+          <div class="inks" id="inks"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="band inked contact" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Get in touch</h2>
+          <a class="mail" href="mailto:jdx1@rice.edu">jdx1@rice.edu</a>
+        </div>
+        <div class="links">
+          <a class="btn" data-link="linkedin" hidden>LinkedIn</a>
+          <a class="btn" data-link="github" hidden>GitHub</a>
+          <a class="btn" href="assets/Jonathan_Xu_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="wrap">Jonathan Xu, Houston, Texas</div>
+  </footer>
+
+  <script src="assets/config.js?v=2"></script>
+  <script src="assets/penart.js?v=3"></script>
+  <script src="assets/pencase.js?v=2"></script>
+  <script src="assets/econ.js"></script>
+  <script src="assets/projects.js?v=4"></script>
+  <script src="assets/site.js?v=4"></script>
+</body>
+</html>

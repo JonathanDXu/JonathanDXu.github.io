@@ -108,16 +108,74 @@
     ro.observe(svg);
   }
 
-  // Pen case: click a pen and it slides out, then draws the box around its own blurb.
+  // How each pen opens. A move is [time in ms, position], and the parts are named in penart.js.
+  // "pen" is the whole pen: 0 is in the case, and OUT is where it writes.
+  const OUT = "translateY(-280px)";
+  // Smooth motion: passes through every point without stopping, except where it changes direction.
+  const curve = (pts, t) => {
+    if (t <= pts[0][0]) return pts[0][1];
+    if (t >= pts.at(-1)[0]) return pts.at(-1)[1];
+    const n = pts.findIndex(p => p[0] > t) - 1, gap = pts[n + 1][0] - pts[n][0], u = (t - pts[n][0]) / gap;
+    const rate = k => (pts[k + 1][1] - pts[k][1]) / (pts[k + 1][0] - pts[k][0]);
+    const speed = k => { // speed at a point: between the speeds on either side of it
+      if (!k || k === pts.length - 1) return 0;
+      const a = rate(k - 1), b = rate(k);
+      return a * b > 0 ? 2 * a * b / (a + b) : 0;
+    };
+    return (2 * u ** 3 - 3 * u ** 2 + 1) * pts[n][1] + (u ** 3 - 2 * u ** 2 + u) * gap * speed(n)
+      + (3 * u ** 2 - 2 * u ** 3) * pts[n + 1][1] + (u ** 3 - u ** 2) * gap * speed(n + 1);
+  };
+  const glide = (ms, { x = [[0, 0]], y = [[0, 0]], turn = [[0, 0]] }) => Array.from({ length: ms / 10 + 1 }, (_, k) =>
+    [k * 10, `translate(${curve(x, k * 10).toFixed(2)}px,${curve(y, k * 10).toFixed(2)}px) rotate(${curve(turn, k * 10).toFixed(3)}deg)`, "linear"]);
+  const click = hidden => ({ ms: 650, pen: [[0, "none", "ease-out"], [320, "translateY(-336px)"], [420, "translateY(-336px)"], [650, OUT]],
+    knob: [[0, "none"], [270, "none"], [340, "translateY(-10px)"], [370, "translateY(-10px)"], [430, "translateY(-4px)"]],
+    tip: [[0, `translateY(${hidden}px)`], [310, `translateY(${hidden}px)`], [360, "none"]] });
+  const OPENING = {
+    // x, y and turn are each a list of [time, position]; glide() draws one smooth curve through them
+    // snap cap: a short tug, then it pops off on the way up
+    kakuno: { ms: 1100, pen: glide(1100, { y: [[0, 0], [260, -90], [520, -160], [1100, -280]] }),
+      cap: glide(1100, { y: [[110, 0], [170, 3], [230, -28], [540, -176], [1100, 48]], x: [[400, 0], [880, -50]], turn: [[400, 0], [1100, -3]] }) },
+    // screw cap: it climbs as it turns, and its clip goes round the back
+    twsbi: { ms: 1350, pen: glide(1350, { y: [[0, 0], [480, -115], [780, -165], [1350, -280]] }),
+      cap: glide(1350, { y: [[80, 0], [500, -24], [800, -176], [1350, 48]], x: [[660, 0], [1140, -50]], turn: [[660, 0], [1350, -3]] }),
+      turns: { from: 80, to: 500, times: 2 } },
+    jinhao: click(31), energel: click(12),
+  };
+  // Builds a pen's animations, paused. Playing them backwards closes the pen.
+  const rig = (g, plan) => {
+    const run = (part, moves) => {
+      const el = $("." + part, g), frames = moves.map(([t, transform, easing = "ease-in-out", opacity = 1]) => ({ offset: t / plan.ms, transform, easing, opacity }));
+      if (frames.at(-1).offset < 1) frames.push({ ...frames.at(-1), offset: 1 });
+      const a = el.animate(frames, { duration: plan.ms, fill: "both" });
+      a.pause();
+      return a;
+    };
+    const all = ["pen", "cap", "knob", "tip"].filter(k => plan[k]).map(k => run(k, plan[k]));
+    if (plan.turns) {
+      const { from, to, times } = plan.turns, one = (to - from) / times, lines = [[0, "none"]], clip = [[0, "none"]];
+      for (let n = 0; n < times; n++) {
+        const t = from + n * one, at = (share, x, o) => clip.push([t + share * one, `translateX(${x}px)`, "linear", o]);
+        for (let k = 0; k < 6; k++) lines.push([t + k * one / 6, "none", "linear"], [t + (k + 1) * one / 6 - .01, "translateX(13px)", "linear"]);
+        at(0, 0, 1); at(.25, 28, 1); at(.26, 28, 0); at(.74, -28, 0); at(.75, -28, 1); at(.999, 0, 1);
+      }
+      lines.push([to, "none"]); clip.push([to, "none"]);
+      all.push(run("spin", lines), run("clip", clip));
+    }
+    return all;
+  };
+
+  // Pen case: click a pen and it slides out and opens, then draws the box around its own blurb.
   const pc = $("#case");
   if (pc) {
     const card = $("#blurb"), stage = $(".stage");
     const xs = PENS.map((_, i) => 220 + (i - (PENS.length - 1) / 2) * Math.min(59, 236 / (PENS.length - 1)));
     const inkOf = p => INKS.find(i => i[0] === p.ink), colorOf = p => p.ink ? inkOf(p)[2] : p.line;
     pc.innerHTML = CASEART.back
-      + PENS.map((p, i) => `<g transform="translate(${xs[i]} 0)"><g class="slot" role="button" tabindex="0" aria-label="${p.name}, ${p.kind}">${PENART[p.shape]}<rect class="hit" x="-28" y="-10" width="56" height="440" fill="transparent"/></g></g>`).join("")
+      + PENS.map((p, i) => `<g transform="translate(${xs[i]} 0)"><g class="slot" role="button" tabindex="0" aria-label="${p.name}, ${p.kind}"><g class="pen">${PENART[p.shape]}<rect class="hit" x="-28" y="-14" width="56" height="444" fill="transparent"/></g></g></g>`).join("")
       + CASEART.front + `<path class="inkline" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>`;
     const slots = [...pc.querySelectorAll(".slot")], stroke = $(".inkline", pc);
+    const rigs = PENS.map((p, i) => OPENING[p.shape] ? rig(slots[i], OPENING[p.shape]) : null);
+    slots.forEach((g, i) => g.classList.toggle("opens", !!rigs[i]));
     let open = -1;
 
     const layout = () => {
@@ -155,7 +213,14 @@
       }
     };
     const fill = () => slots.forEach((g, i) => PENS[i].ink && g.style.setProperty("--fill", inkOf(PENS[i])[2]));
-    const redraw = () => { stroke.classList.remove("on"); layout(); stroke.getBoundingClientRect(); stroke.classList.add("on"); };
+    const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+    const work = (i, opening) => (rigs[i] || []).forEach(a => {
+      if (still()) { a.pause(); a.currentTime = opening ? a.effect.getTiming().duration : 0; return; }
+      if (!opening && !a.currentTime) { a.pause(); a.currentTime = 0; return; }  // closed before it moved
+      a.updatePlaybackRate(opening ? 1 : -1.5); a.play();
+    });
+    // the ink waits until the pen is open
+    const redraw = wait => { stroke.classList.remove("on"); stroke.style.animationDelay = wait + "ms"; layout(); stroke.getBoundingClientRect(); stroke.classList.add("on"); };
     const label = () => {
       const p = PENS[open];
       if (!p || !p.ink) return;
@@ -168,15 +233,22 @@
       slots.forEach((g, i) => g.setAttribute("aria-pressed", i === open));
       card.innerHTML = !p ? "" : `<h3>${p.name}</h3><p>${p.blurb}</p>` + (p.ink ? `<p class="loaded">Inked with <b></b></p>
         <div class="refill" role="group" aria-label="Change this pen’s ink">${INKS.map(([n, m, c]) => `<button type="button" data-n="${n}" title="${m} ${n}" aria-label="${m} ${n}" style="--c:${c}"></button>`).join("")}</div>` : "");
-      label(); redraw();
+      const plan = p && OPENING[p.shape], wait = plan ? plan.ms : 550;
+      label(); redraw(wait);
+      if (p && !still()) card.animate({ opacity: [0, 1] }, { duration: 250, delay: wait - 50, fill: "backwards" });
     };
-    const pick = i => { open = open === i ? -1 : i; show(); };
+    const pick = i => {
+      if (open >= 0) work(open, false);
+      open = open === i ? -1 : i;
+      if (open >= 0) work(open, true);
+      show();
+    };
     slots.forEach((g, i) => g.addEventListener("click", e => { if (e.detail) g.blur(); pick(i); }));
     slots.forEach((g, i) => g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } }));
     // clicking the case itself, or pressing Escape, puts the pen back
     pc.addEventListener("click", e => { if (open >= 0 && !e.target.closest(".slot")) pick(open); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && open >= 0) pick(open); });
-    card.addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (b) { PENS[open].ink = b.dataset.n; fill(); label(); redraw(); } });
+    card.addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (b) { PENS[open].ink = b.dataset.n; fill(); label(); redraw(0); } });
     fill(); show();
     requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add("ready")));
     const co = new ResizeObserver(layout);

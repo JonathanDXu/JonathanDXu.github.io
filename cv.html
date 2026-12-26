@@ -1,87 +1,318 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
-<title>CV | Jonathan Xu</title>
-<meta name="description" content="Curriculum vitae of Jonathan Xu, Rice University.">
-<link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=5">
-<style>
-.cvhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
-.cvhead h1{font-size:clamp(2.5rem,5vw,6rem)}
-.cvhead p{margin-top:8px}
-.reach{display:flex;flex-wrap:wrap;gap:2px 1.4em;max-width:none}
-.cv h2{font-size:1.7rem;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin:2.2rem 0 0}
-.cv section>div{margin-top:18px;break-inside:avoid}
-.cv h3{font:600 1.0625rem/1.4 var(--sans);letter-spacing:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}
-.cv h3 span{font-weight:400;color:var(--soft)}
-.cv section p{max-width:none}
-.cv ul{margin:4px 0 0;padding-left:1.2em}.cv li{margin-top:3px}
-@media screen and (min-width:861px){
-  .cv{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:0 clamp(32px,5vw,96px);align-items:start}
-  .cvhead{grid-column:1/-1}
-  .edu{grid-area:2/1}.res{grid-area:2/2}.skl{grid-area:3/1}
-  .act{grid-area:3/2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:6px clamp(28px,3vw,56px)}
-  .act h2{grid-column:1/-1}
-}
-@page{size:letter;margin:.55in .7in}
-@media print{
-  :root{--ink:#24477b!important}
-  .top,.foot,.links,.skip{display:none!important}
-  body{background:none;font-size:10pt;line-height:1.38}.band{padding:0}
-  .cvhead h1{font-size:25pt}.cvhead p{margin-top:3pt}
-  .cv h2{font-size:13pt;margin-top:11pt;padding-bottom:2pt}.cv h3{font-size:10pt}
-  .cv section>div{margin-top:6pt}.cv ul{margin-top:1pt}.cv li{margin-top:1pt}
-  a{text-decoration:none}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+  <title>CV | Jonathan Xu</title>
+  <meta name="description" content="Curriculum vitae of Jonathan Xu, Rice University.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=7">
+  <style>
+    .cvhead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+    }
+
+    .cvhead h1 {
+      font-size: clamp(2.5rem, 5vw, 6rem);
+    }
+
+    .cvhead p {
+      margin-top: 8px;
+    }
+
+    .reach {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 1.4em;
+      max-width: none;
+    }
+
+    .cv h2 {
+      font-size: 1.7rem;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 6px;
+      margin: 2.2rem 0 0;
+    }
+
+    .cv section > div {
+      margin-top: 18px;
+      break-inside: avoid;
+    }
+
+    .cv h3 {
+      font: 600 1.0625rem/1.4 var(--sans);
+      letter-spacing: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 20px;
+    }
+
+    .cv h3 span {
+      font-weight: 400;
+      color: var(--soft);
+    }
+
+    .cv section p {
+      max-width: none;
+    }
+
+    .cv ul {
+      margin: 4px 0 0;
+      padding-left: 1.2em;
+    }
+
+    .cv li {
+      margin-top: 3px;
+    }
+
+    @media screen and (min-width:861px) {
+      .cv {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+        gap: 0 clamp(32px, 5vw, 96px);
+        align-items: start;
+      }
+
+      .cvhead {
+        grid-column: 1/-1;
+      }
+
+      .edu {
+        grid-area: 2/1;
+      }
+
+      .res {
+        grid-area: 2/2;
+      }
+
+      .skl {
+        grid-area: 3/1;
+      }
+
+      .act {
+        grid-area: 3/2;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+        gap: 6px clamp(28px, 3vw, 56px);
+      }
+
+      .act h2 {
+        grid-column: 1/-1;
+      }
+    }
+
+    @page {
+      size: letter;
+      margin: .55in .7in;
+    }
+
+    @media print {
+      :root {
+        --ink: #24477b !important;
+      }
+
+      .top, .foot, .links, .skip {
+        display: none !important;
+      }
+
+      body {
+        background: none;
+        font-size: 10pt;
+        line-height: 1.38;
+      }
+
+      .band {
+        padding: 0;
+      }
+
+      .cvhead h1 {
+        font-size: 25pt;
+      }
+
+      .cvhead p {
+        margin-top: 3pt;
+      }
+
+      .cv h2 {
+        font-size: 13pt;
+        margin-top: 11pt;
+        padding-bottom: 2pt;
+      }
+
+      .cv h3 {
+        font-size: 10pt;
+      }
+
+      .cv section > div {
+        margin-top: 6pt;
+      }
+
+      .cv ul {
+        margin-top: 1pt;
+      }
+
+      .cv li {
+        margin-top: 1pt;
+      }
+
+      a {
+        text-decoration: none;
+      }
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-  <a class="name" href="index.html">Jonathan Xu</a>
-  <nav aria-label="Main"><a class="wide" href="index.html#about">About</a><a href="index.html#coursework">Courses</a><a href="index.html#projects">Projects</a><a href="cv.html" aria-current="page">CV</a><a href="index.html#contact">Contact</a></nav>
-</div></header>
-<main id="main" class="band"><div class="cv">
-  <div class="cvhead"><div><h1>Jonathan Xu</h1><p class="reach"><span>Houston, TX</span> <a href="mailto:jdx1@rice.edu">jdx1@rice.edu</a> <a href="https://www.linkedin.com/in/jonathandxu/">linkedin.com/in/jonathandxu</a> <a href="https://github.com/JonathanDXu">github.com/JonathanDXu</a></p></div>
-  <div class="links"><a class="btn solid" href="assets/Jonathan_Xu_CV.pdf" download>Download PDF</a></div></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <section class="edu"><h2>Education</h2>
-    <div><h3>Rice University <span>Houston, TX, expected May 2030</span></h3>
-    <p>B.A. in Mathematical Economic Analysis, B.S. in Statistics</p>
-    <p>Honors: National Merit Finalist</p></div>
-  </section>
-  <section class="res"><h2>Research experience</h2>
-    <div><h3>Economic Research Assistant, Michigan State University <span>Remote</span></h3><ul>
-      <li>Built a Python web-scraping pipeline to collect and organize public information on 1,000+ economists into a research database</li>
-      <li>Cleaned, processed and formatted 20,000+ data points in Excel so the database was consistent and easy to search</li></ul></div>
-  </section>
-  <section class="act"><h2>Leadership and activities</h2>
-    <div><h3>Research Committee Analyst, From Charge to Second Chance <span>Houston, TX</span></h3><ul>
-      <li>Locate and verify credible public sources on the criminal legal process, from arrest and bond to expunction</li>
-      <li>Draft plain-language explanations and workshop slides for legal review by partner attorneys</li>
-      <li>Maintain a directory of reputable legal, employment and reentry resources for Houston community members</li></ul></div>
-    <div><h3>Member, FedChallenge Team, Rice Economic Forum <span>Houston, TX</span></h3><ul>
-      <li>Researched current U.S. macroeconomic conditions using Federal Reserve and BLS data</li>
-      <li>Collaborated with teammates to draft, revise and deliver the presentation and prepare for live Q&amp;A</li></ul></div>
-    <div><h3>President, Troy High School Economics Club <span>Troy, MI</span></h3><ul>
-      <li>Taught weekly AP Economics lessons to 30+ members; grew membership 2.5x</li>
-      <li>Led the EconChallenge team to three top-3 state finishes and the National Semifinalist round</li>
-      <li>Coached 8 freshmen biweekly for EuroChallenge, qualifying for the national competition</li>
-      <li>Organized a briefing with a Federal Reserve Governor on monetary policy and regional economic conditions</li></ul></div>
-    <div><h3>Student Representative, Development Bond Student Advisory Council <span>Troy School District, MI</span></h3><ul>
-      <li>One of 12 students selected district-wide to advise administration on spending priorities for a $550M bond</li>
-      <li>Gathered and synthesized student feedback across the district into budget recommendations</li></ul></div>
-  </section>
-  <section class="skl"><h2>Skills</h2><div>
-    <p><strong>Technical:</strong> Python (NumPy, Pandas, Matplotlib), Microsoft Excel, PowerPoint and Word</p>
-    <p><strong>Languages:</strong> English (native), Mandarin (conversational)</p></div>
-  </section>
-</div></main>
-<footer class="foot"><div class="wrap">Jonathan Xu, Houston, Texas</div></footer>
-<script src="assets/config.js?v=2"></script><script src="assets/pencase.js?v=2"></script><script src="assets/site.js?v=2"></script>
-</body></html>
+  <!-- MENU -->
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Jonathan Xu</a>
+      <nav aria-label="Main">
+        <a class="wide" href="index.html#about">About</a>
+        <a href="index.html#coursework">Courses</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="cv.html" aria-current="page">CV</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="band">
+    <div class="cv">
+      <div class="cvhead">
+        <div>
+          <h1>Jonathan Xu</h1>
+          <p class="reach">
+            <span>Houston, TX</span>
+            <a href="mailto:jdx1@rice.edu">jdx1@rice.edu</a>
+            <a href="https://www.linkedin.com/in/jonathandxu/">linkedin.com/in/jonathandxu</a>
+            <a href="https://github.com/JonathanDXu">github.com/JonathanDXu</a>
+          </p>
+        </div>
+        <div class="links">
+          <a class="btn solid" href="assets/Jonathan_Xu_CV.pdf" download>Download PDF</a>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <section class="edu">
+        <h2>Education</h2>
+        <div>
+          <h3>Rice University <span>Houston, TX, expected May 2030</span></h3>
+          <p>B.A. in Mathematical Economic Analysis, B.S. in Statistics</p>
+          <p>Honors: National Merit Finalist</p>
+        </div>
+      </section>
+
+      <!-- RESEARCH EXPERIENCE -->
+      <section class="res">
+        <h2>Research experience</h2>
+        <div>
+          <h3>Economic Research Assistant, Michigan State University <span>Remote</span></h3>
+          <ul>
+            <li>
+              Built a Python web-scraping pipeline to collect and organize public information on
+              1,000+ economists into a research database
+            </li>
+            <li>
+              Cleaned, processed and formatted 20,000+ data points in Excel so the database was
+              consistent and easy to search
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- LEADERSHIP AND ACTIVITIES -->
+      <section class="act">
+        <h2>Leadership and activities</h2>
+        <div>
+          <h3>Research Committee Analyst, From Charge to Second Chance <span>Houston, TX</span></h3>
+          <ul>
+            <li>
+              Locate and verify credible public sources on the criminal legal process, from
+              arrest and bond to expunction
+            </li>
+            <li>
+              Draft plain-language explanations and workshop slides for legal review by partner
+              attorneys
+            </li>
+            <li>
+              Maintain a directory of reputable legal, employment and reentry resources for
+              Houston community members
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Member, FedChallenge Team, Rice Economic Forum <span>Houston, TX</span></h3>
+          <ul>
+            <li>Researched current U.S. macroeconomic conditions using Federal Reserve and BLS data</li>
+            <li>
+              Collaborated with teammates to draft, revise and deliver the presentation and
+              prepare for live Q&amp;A
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>President, Troy High School Economics Club <span>Troy, MI</span></h3>
+          <ul>
+            <li>Taught weekly AP Economics lessons to 30+ members; grew membership 2.5x</li>
+            <li>
+              Led the EconChallenge team to three top-3 state finishes and the National
+              Semifinalist round
+            </li>
+            <li>Coached 8 freshmen biweekly for EuroChallenge, qualifying for the national competition</li>
+            <li>
+              Organized a briefing with a Federal Reserve Governor on monetary policy and
+              regional economic conditions
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>
+            Student Representative, Development Bond Student Advisory Council <span>Troy School
+            District, MI</span>
+          </h3>
+          <ul>
+            <li>
+              One of 12 students selected district-wide to advise administration on spending
+              priorities for a $550M bond
+            </li>
+            <li>Gathered and synthesized student feedback across the district into budget recommendations</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="skl">
+        <h2>Skills</h2>
+        <div>
+          <p>
+            <strong>Technical:</strong> Python (NumPy, Pandas, Matplotlib), Microsoft Excel,
+            PowerPoint and Word
+          </p>
+          <p><strong>Languages:</strong> English (native), Mandarin (conversational)</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="wrap">Jonathan Xu, Houston, Texas</div>
+  </footer>
+
+  <script src="assets/config.js?v=2"></script>
+  <script src="assets/pencase.js?v=2"></script>
+  <script src="assets/site.js?v=4"></script>
+</body>
+</html>
